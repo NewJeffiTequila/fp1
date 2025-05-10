@@ -167,7 +167,7 @@ class WebHomeRepository
     {
         /** @var Inquiry $inquiry */
         $inquiry = Inquiry::create($input);
-        $templateBody = EmailTemplate::whereTemplateName('Contact Us')->first();
+        $templateBody = EmailTemplate::whereTemplateName('Fale Conosco')->first();
         $keyVariable = ['{{name}}', '{{phone_no}}', '{{from_name}}'];
         $value = [$inquiry->name, $inquiry->phone_no, config('app.name')];
         $body = str_replace($keyVariable, $value, $templateBody->body);

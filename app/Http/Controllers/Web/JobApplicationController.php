@@ -61,7 +61,7 @@ class JobApplicationController extends AppBaseController
             ]) : false : false;
 
         $candidateUniqueId = Candidate::whereUserId(getLoggedInUserId())->value('unique_id');
-        $templateBody = EmailTemplate::whereTemplateName('Candidate Job Applied')->first();
+        $templateBody = EmailTemplate::whereTemplateName('Candidato Inscrito na Vaga')->first();
         $keyVariable = [
             '{{employer_fullName}}', '{{candidate_name}}', '{{candidate_details_url}}', '{{job_title}}', '{{from_name}}',
         ];

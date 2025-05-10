@@ -367,7 +367,7 @@ class JobRepository extends BaseRepository
             /** @var EmailJob $emailJob */
             $emailJob = EmailJob::create($input);
             /** @var EmailTemplate $templateBody */
-            $templateBody = EmailTemplate::whereTemplateName('Email Job To Friend')->first()['body'];
+            $templateBody = EmailTemplate::whereTemplateName('Enviar Vaga por E-mail para um Amigo')->first()['body'];
             $keyVariable = ['{{friend_name}}', '{{job_url}}', '{{from_name}}'];
             $value = [$emailJob->friend_name, $emailJob->job_url, config('app.name')];
             $body = str_replace($keyVariable, $value, $templateBody);

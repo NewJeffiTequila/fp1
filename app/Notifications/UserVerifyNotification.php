@@ -45,7 +45,7 @@ class UserVerifyNotification extends VerifyEmail implements ShouldQueue
         $url = $this->verificationUrl($notifiable);     //verificationUrl required for the verification link
         $user = $this->user;
         /** @var EmailTemplate $templateBody */
-        $templateBody = EmailTemplate::whereTemplateName('Verify Email')->first();
+        $templateBody = EmailTemplate::whereTemplateName('Verificar E-mail')->first();
         $keyVariable = ['{{user_name}}', '{{verify_url}}', '{{from_name}}'];
         $value = [$user->full_name, $url, config('app.name')];
         $body = str_replace($keyVariable, $value, $templateBody->body);

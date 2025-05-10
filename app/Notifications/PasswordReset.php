@@ -42,7 +42,7 @@ class PasswordReset extends Notification
     public function toMail(): MailMessage
     {
         /** @var EmailTemplate $templateBody */
-        $templateBody = EmailTemplate::whereTemplateName('Password Reset Email')->first();
+        $templateBody = EmailTemplate::whereTemplateName('E-mail de Redefinição de Senha')->first();
         $keyVariable = ['{{reset_url}}', '{{from_name}}'];
         $value = [url('password/reset', $this->token), config('app.name')];
         $body = str_replace($keyVariable, $value, $templateBody->body);

@@ -38,7 +38,7 @@ class CandidatesAlertJob implements ShouldQueue
         $userIds = $jobType->candidateJobAlerts->where('job_alert', '=', 1)->pluck('user_id');
         $users = User::whereIn('id', $userIds)->get();
 
-        $templateBody = EmailTemplate::whereTemplateName('Job Alert')->first();
+        $templateBody = EmailTemplate::whereTemplateName('Alerta de Vaga')->first();
         foreach ($users as $user) {
             $job->name = $user->full_name;
             $keyVariable = ['{{job_name}}', '{{job_url}}', '{{job_title}}', '{{from_name}}'];

@@ -45,7 +45,7 @@ class NoticeboardRepository extends BaseRepository
 
         $newsLetterEmails = NewsLetter::pluck('email')->toArray();
 
-        $templateBody = EmailTemplate::whereTemplateName('News Letter')->first();
+        $templateBody = EmailTemplate::whereTemplateName('Boletim Informativo')->first();
         foreach ($newsLetterEmails as $key => $newsLetterEmail) {
             try {
                 $keyVariable = ['{{description}}', '{{from_name}}'];

@@ -47,7 +47,7 @@ class JobNotificationRepository
         $candidates = Candidate::with('user')->whereIn('id', $candidateIds)->get();
         $jobs = Job::whereIn('id', $jobIds)->get();
         /** @var EmailTemplate $templateBody */
-        $templateBody = EmailTemplate::whereTemplateName('Job Notification')->first();
+        $templateBody = EmailTemplate::whereTemplateName('Notificação de Vaga')->first();
 
         try {
             DB::beginTransaction();
