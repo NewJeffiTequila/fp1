@@ -51,7 +51,7 @@
                         <div
                             class="col-lg-6 {{ getFrontSelectLanguage() == 'ar' ? 'text-lg-end' : 'text-lg-start' }} text-center">
                             <div class="hero-content mt-lg-0 mt-md-5 my-4">
-                                <p class="fw-normal fs-50 mb-0">@lang('web.easy_to_find_your')</p>
+                                {{-- <p class="fw-normal fs-50 mb-0">@lang('web.easy_to_find_your')</p> --}}
                                 <h1 class="fs-44 mb-md-4 mb-3 text-primary fw-bold">
                                     {{ $cmsServices['home_title'] }}
                                 </h1>
