@@ -13,7 +13,7 @@ return [
     |
     */
 
-    'failed' => 'Essas credenciais não correspondem aos nossos registros.',
-    'throttle' => 'Muitas tentativas de login. Por favor tente novamente em :seconds segundos.',
+    'failed' => 'As informações fornecidas não conferem com nossos registros.',
+    'throttle' => 'Muitas tentativas de login. Aguarde :seconds segundos e tente novamente.',
 
 ];

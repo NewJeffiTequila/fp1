@@ -16,7 +16,7 @@ class LivewireTableComponent extends DataTableComponent
 
     public bool $sortingPillsStatus = false;
 
-    public string $emptyMessage = ('messages.flash.no_record');
+    public string $emptyMessage = '';
 
     protected $listeners = ['resetPage', 'refreshDatatable' => '$refresh'];
 
@@ -62,4 +62,9 @@ class LivewireTableComponent extends DataTableComponent
     //         $this->setPage($pageNum, $pageName);
     //     }
     // }
+
+    public function mount()
+    {
+        $this->emptyMessage = __('messages.flash.no_record');
+    }
 }
