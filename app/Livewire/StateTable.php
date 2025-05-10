@@ -14,7 +14,7 @@ class StateTable extends LivewireTableComponent
      * @var string
      */
     protected $model = State::class;
-    protected string $tableName = 'states';
+    public string $tableName = 'states';
 
     /**
      * @var bool

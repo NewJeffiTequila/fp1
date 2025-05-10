@@ -15,7 +15,7 @@ class CandidateTable extends LivewireTableComponent
 protected $listeners = ['resetPage', 'refreshDatatable' => '$refresh', 'changeStatusFilter','changeImmediateFilter'];
 
     protected $model = Candidate::class;
-    protected string $tableName = 'candidates';
+    public string $tableName = 'candidates';
 
     /**
      * @var bool

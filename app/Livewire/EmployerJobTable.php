@@ -12,7 +12,7 @@ use Rappasoft\LaravelLivewireTables\Views\Filters\SelectFilter;
 class EmployerJobTable extends LivewireTableComponent
 {
     protected $model = Job::class;
-    protected string $tableName = 'jobs';
+    public string $tableName = 'jobs';
     public $showButtonOnHeader = true;
     public $showFilterOnHeader = true;
     public $featured = Job::SELECT_FEATURD;

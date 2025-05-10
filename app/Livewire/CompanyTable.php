@@ -11,7 +11,7 @@ use Rappasoft\LaravelLivewireTables\Views\Filters\SelectFilter;
 class CompanyTable extends LivewireTableComponent
 {
     protected $model = Company::class;
-    protected string $tableName = 'employers';
+    public string $tableName = 'employers';
     protected $listeners = ['resetPage', 'refreshDatatable' => '$refresh', 'changeFeaturedCompany', 'changeStatusFilter'];
 
     public $showButtonOnHeader = true;

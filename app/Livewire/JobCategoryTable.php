@@ -10,7 +10,7 @@ use Rappasoft\LaravelLivewireTables\Views\Filters\SelectFilter;
 class JobCategoryTable extends LivewireTableComponent
 {
     protected $model = JobCategory::class;
-    protected string $tableName = 'job-categories';
+    public string $tableName = 'job-categories';
     protected $listeners = ['resetPage', 'refreshDatatable' => '$refresh', 'changeFeaturedFilter'];
     public $featured = JobCategory::ALL;
 

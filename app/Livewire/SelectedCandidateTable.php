@@ -11,7 +11,7 @@ use Rappasoft\LaravelLivewireTables\Views\Filters\SelectFilter;
 class SelectedCandidateTable extends LivewireTableComponent
 {
     protected $model = JobApplication::class;
-    protected string $tableName = 'selected-candidates';
+    public string $tableName = 'selected-candidates';
     public $status = JobApplication::SELECT_STATUS;
     public $showFilterOnHeader = true;
     protected $listeners = ['resetPage', 'refreshDatatable' => '$refresh', 'changeStatusFilter'];

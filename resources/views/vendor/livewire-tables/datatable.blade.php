@@ -1,3 +1,8 @@
+@php
+    $columns = $columns ?? $this->columns();
+    $rows = $rows ?? $this->getRows();
+@endphp
+
 @php($tableName = $this->getTableName())
 
 <div>

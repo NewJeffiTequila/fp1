@@ -14,7 +14,7 @@ class CityTable extends LivewireTableComponent
      * @var string
      */
     protected $model = City::class;
-    protected string $tableName = 'cities';
+    public string $tableName = 'cities';
 
     /**
      * @var bool

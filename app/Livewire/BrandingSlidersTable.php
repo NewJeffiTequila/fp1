@@ -10,7 +10,7 @@ use Rappasoft\LaravelLivewireTables\Views\Filters\SelectFilter;
 class BrandingSlidersTable extends LivewireTableComponent
 {
     protected $model = BrandingSliders::class;
-    protected string $tableName = 'branding-sliders';
+    public string $tableName = 'branding-sliders';
     public $status =BrandingSliders::ALL;
     protected $listeners = ['resetPage', 'refreshDatatable' => '$refresh','changeStatusFilter'];
 

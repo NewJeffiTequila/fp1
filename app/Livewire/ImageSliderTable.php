@@ -10,7 +10,7 @@ use Rappasoft\LaravelLivewireTables\Views\Filters\SelectFilter;
 class ImageSliderTable extends LivewireTableComponent
 {
     protected $model = ImageSlider::class;
-    protected string $tableName = 'image-sliders';
+    public string $tableName = 'image-sliders';
     public $showButtonOnHeader = true;
     public $buttonComponent = 'image_sliders.table_components.add_button';
     public $status =ImageSlider::ALL;

@@ -14,7 +14,7 @@ class JobTable extends LivewireTableComponent
      * @var string
      */
     protected $model = Job::class;
-    protected string $tableName = 'jobs';
+    public string $tableName = 'jobs';
 
     /**
      * @var bool

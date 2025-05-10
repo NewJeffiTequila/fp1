@@ -46,14 +46,15 @@
             <x-livewire-tables::tools.toolbar.items.search-field />
         @endif
         <div class="d-sm-flex d-block justify-content-end align-items-center pt-0 mt-0">
-            @if ($component->showFilterOnHeader == true)
-                @include($component->filterComponents[0], [
-                    'filterHeads' => [
-                        $component->filterComponents[1],
-                        isset($component->filterComponents[2]) ? $component->filterComponents[2] : '',
-                    ],
-                ])
-            @endif
+            @if ($component->showFilterOnHeader === true && is_array($component->filterComponents) && isset($component->filterComponents[0]))
+            @include($component->filterComponents[0], [
+                'filterHeads' => [
+                    $component->filterComponents[1] ?? '',
+                    $component->filterComponents[2] ?? '',
+                ],
+            ])
+        @endif
+        
             @if ($component->showButtonOnHeader)
                 @include($component->buttonComponent)
             @endif

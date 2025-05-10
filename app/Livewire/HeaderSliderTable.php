@@ -10,7 +10,7 @@ use Rappasoft\LaravelLivewireTables\Views\Filters\SelectFilter;
 class HeaderSliderTable extends LivewireTableComponent
 {
     protected $model = HeaderSlider::class;
-    protected string $tableName = 'header-sliders';
+    public string $tableName = 'header-sliders';
     public $status =HeaderSlider::ALL;
     protected $listeners = ['resetPage', 'refreshDatatable' => '$refresh','changeStatusFilter'];
     public $showFilterOnHeader = true;

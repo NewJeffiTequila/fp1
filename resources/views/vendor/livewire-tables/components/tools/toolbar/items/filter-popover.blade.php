@@ -17,7 +17,19 @@
                 ])
                 id="{{ $tableName }}-filter-{{ $filter->getKey() }}-wrapper"
             >
-                {{ $filter->setGenericDisplayData($filterGenericData)->render() }}
+            @php
+            $filterData = array_merge([
+                'tableName' => $tableName ?? 'default-table',
+                'filterLayout' => null,
+                'isTailwind' => method_exists($component, 'isTailwind') ? $component->isTailwind() : false,
+                'isBootstrap5' => method_exists($component, 'isBootstrap5') ? $component->isBootstrap5() : false,
+                'isBootstrap4' => method_exists($component, 'isBootstrap4') ? $component->isBootstrap4() : false,
+            ], $filterGenericData ?? []);
+        @endphp
+        
+        {{ $filter->setGenericDisplayData($filterData)->render() }}
+        
+        
             </div>
         @endforeach
 
@@ -61,7 +73,19 @@
                     role="menuitem"
                     id="{{ $tableName }}-filter-{{ $filter->getKey() }}-wrapper"
                 >
-                    {{ $filter->setGenericDisplayData($filterGenericData)->render() }}
+                @php
+                $filterData = array_merge([
+                    'tableName' => $tableName ?? 'default-table',
+                    'filterLayout' => null,
+                    'isTailwind' => method_exists($component, 'isTailwind') ? $component->isTailwind() : false,
+                    'isBootstrap5' => method_exists($component, 'isBootstrap5') ? $component->isBootstrap5() : false,
+                    'isBootstrap4' => method_exists($component, 'isBootstrap4') ? $component->isBootstrap4() : false,
+                ], $filterGenericData ?? []);
+            @endphp
+            
+            {{ $filter->setGenericDisplayData($filterData)->render() }}
+            
+            
                 </div>
             </div>
         @endforeach
