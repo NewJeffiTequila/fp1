@@ -21,74 +21,89 @@
         <div class="content1 with-padding">
             <div class="row mt-5 position-relative">
                 @foreach($appliedJobs as $appliedJob)
-                   <div class="col-12 col-sm-6 col-md-6 col-xl-6 mb-4">
-                       <div class="h-100 shadow rounded card">
-                           <div class="card-body p-5">
-                               <div class="d-flex justify-content-end">
-                                   <div class="dropdown">
-                                       <button type="button" title="{{__('messages.common.action')}}"
-                                               class="dropdown-toggle hide-arrow btn text-primary p-0"
-                                               id="dropdownMenuButton1" data-bs-toggle="dropdown"
-                                               data-bs-boundary="viewport" aria-expanded="false">
-                                           <i class="fa-solid fa-ellipsis-vertical"></i>
-                                       </button>
-                                       <ul class="dropdown-menu min-width-220 customDropdown"
-                                           aria-labelledby="dropdownMenuButton1" style="">
-                                           <li><a class="dropdown-item apply-job-note"
-                                                  href="javascript:void(0)"
-                                                  data-id="{{ $appliedJob->id }}">{{ __('messages.common.view') }}</a>
-                                            </li>
-                                            @if(\App\Models\JobApplicationSchedule::whereJobApplicationId($appliedJob->id)->exists() && !($appliedJob->status == \App\Models\JobApplication::REJECTED) && !($appliedJob->status == \App\Models\JobApplication::STATUS_APPLIED) && !($appliedJob->status == \App\Models\JobApplication::COMPLETE))
-                                                <li><a class="dropdown-item schedule-slot-book" href="javascript:void(0)"   data-id="{{ $appliedJob->id }}">{{ __('messages.job_stage.slots') }}</a></li>
-                                            @endif
-                                            <li><a class="dropdown-item delete-btn remove-applied-jobs" href="javascript:void(0)" data-id="{{ $appliedJob->id }}">{{ __('messages.common.delete') }}</a></li>
-                                        </ul>
-
-                                    </div>
-                                </div>
-                                <div class="d-flex">
-                                    <div class="mb-auto">
-                                        <h4>
-                                            <i class="fas fa-briefcase fs-3 me-1 text-muted"></i> &nbsp;<a
-                                                    href="{{ route('front.job.details',$appliedJob->job->job_id) }}"
-                                                    target="_blank" class="text-decoration-none">{{ Str::limit($appliedJob->job->job_title,25,'...') }}</a>
-                                            <div
-                                                    class="ms-2 badge bg-light-{{ \App\Models\JobApplication::STATUS_COLOR[$appliedJob->status] }}">
-                                                @if(\App\Models\JobApplication::STATUS[$appliedJob->status] == 'Drafted')
-                                                    {{__('messages.common.drafted')}}
-                                                @elseif(\App\Models\JobApplication::STATUS[$appliedJob->status] == 'Applied')
-                                                    {{__('messages.common.applied')}}
-                                                @elseif(\App\Models\JobApplication::STATUS[$appliedJob->status] == 'Declined')
-                                                    {{__('messages.common.declined')}}
-                                                @elseif(\App\Models\JobApplication::STATUS[$appliedJob->status] == 'Hired')
-                                                    {{__('messages.common.hired')}}
-                                                @else
-                                                    {{__('messages.common.ongoing')}}
-                                                @endif
-
-                                            </div>
-                                        </h4>
-                                        <h4>
-                                            <i class="far fa-clock fs-3 me-1 text-muted"></i>
-                                            &nbsp;<label
-                                                    class="text-muted mb-3">{{ __('messages.common.applied_on') }}
-                                                :</label>
-                                            {{ (!empty($appliedJob->created_at)) ? \Carbon\Carbon::parse($appliedJob->created_at)->translatedFormat('dS M, Y')  : __('messages.n/a') }}
-                                        </h4>
-                                        <h4>
-                                            <i class="fas fa-money-check-alt fs-3 me-1 text-muted"></i>
-                                            &nbsp;{{ (!empty($appliedJob->expected_salary)) ? number_format($appliedJob->expected_salary)   : __('messages.n/a') }} {{ $appliedJob->job->currency->currency_icon }}
-                                        </h4>
-                                        @isset($appliedJob->jobStage->name)
-                                            <h4>
-                                                <i class="fab fa-usps fs-3 me-1 text-muted"></i>
-                                                &nbsp;{{ $appliedJob->jobStage->name }}
-                                            </h4>
-                                        @endisset
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+                   @php
+                       // Exemplo fictício de progresso (você pode ajustar conforme sua lógica real)
+                       $totalEtapas = 5;
+                       $etapaAtual = rand(1, $totalEtapas); // Substitua por $appliedJob->progress ou similar se existir
+                   @endphp
+                   <div>
+                       <div class="col-12 col-sm-6 col-md-6 col-xl-6 mb-4">
+                           <div class="h-100 shadow rounded card p-0 border-0" style="background: #fff;">
+                               <div class="card-body p-4">
+                                   <div class="d-flex align-items-center mb-3">
+                                       @if(!empty($appliedJob->job->company->company_url))
+                                           <img src="{{ $appliedJob->job->company->company_url }}" alt="Logo" style="width:40px;height:40px;object-fit:cover;border-radius:8px;margin-right:12px;">
+                                       @else
+                                           <div style="width:40px;height:40px;background:#f0f0f0;border-radius:8px;display:flex;align-items:center;justify-content:center;margin-right:12px;">
+                                               <i class="fas fa-building text-secondary"></i>
+                                           </div>
+                                       @endif
+                                       <div>
+                                           <div class="fw-bold text-primary mb-1" style="font-size:1.1rem;">{{ $appliedJob->job->company->user->full_name ?? '-' }}</div>
+                                           <div class="text-muted" style="font-size:0.95rem;">{{ $appliedJob->job->company->industry->name ?? '' }}</div>
+                                       </div>
+                                   </div>
+                                   <div class="mb-2">
+                                       <a href="{{ route('front.job.details',$appliedJob->job->job_id) }}" target="_blank" class="fw-bold text-dark" style="font-size:1.15rem;">{{ $appliedJob->job->job_title }}</a>
+                                   </div>
+                                   <div class="mb-2 d-flex flex-wrap gap-2 align-items-center">
+                                       <span class="badge bg-light-{{ \App\Models\JobApplication::STATUS_COLOR[$appliedJob->status] }} text-uppercase me-2" style="font-size:1.1rem;padding:8px 18px;letter-spacing:1px;">{{ __("messages.common." . strtolower(\App\Models\JobApplication::STATUS[$appliedJob->status])) }}</span>
+                                       @if($appliedJob->job->jobType)
+                                           <span class="badge bg-secondary text-white">{{ $appliedJob->job->jobType->name }}</span>
+                                       @endif
+                                       @if($appliedJob->job->is_remote)
+                                           <span class="badge bg-info text-white"><i class="fas fa-laptop-house me-1"></i>Remoto</span>
+                                       @endif
+                                       @if($appliedJob->job->is_pcd)
+                                           <span class="badge bg-success text-white"><i class="fas fa-wheelchair me-1"></i>Pcd</span>
+                                       @endif
+                                   </div>
+                                   <div class="mb-2 text-muted" style="font-size:0.98rem;">
+                                       <i class="fas fa-map-marker-alt me-1"></i>
+                                       {{ $appliedJob->job->city_name ?? 'Não informado' }}
+                                       @if($appliedJob->job->is_remote)
+                                           <span class="ms-2">| Remoto</span>
+                                       @endif
+                                   </div>
+                                   <div class="mb-2 text-muted" style="font-size:0.98rem;">
+                                       <i class="fas fa-calendar-alt me-1"></i>
+                                       Aplicado em: {{ (!empty($appliedJob->created_at)) ? \Carbon\Carbon::parse($appliedJob->created_at)->translatedFormat('d M Y')  : __('messages.n/a') }}
+                                   </div>
+                                   <div class="mb-2 text-muted" style="font-size:0.98rem;">
+                                       <i class="fas fa-money-bill-wave me-1"></i>
+                                       {{ (!empty($appliedJob->expected_salary)) ? number_format($appliedJob->expected_salary)   : __('messages.n/a') }} {{ $appliedJob->job->currency->currency_icon ?? 'R$' }}
+                                   </div>
+                                   <div class="d-flex gap-2 mt-3">
+                                       <button class="btn btn-primary btn-sm flex-fill" data-bs-toggle="modal" data-bs-target="#modalAndamento{{ $appliedJob->id }}"><i class="fas fa-tasks me-1"></i>Ver andamento</button>
+                                   </div>
+                               </div>
+                           </div>
+                       </div>
+                       <!-- Modal de andamento -->
+                       <div class="modal fade" id="modalAndamento{{ $appliedJob->id }}" tabindex="-1" aria-labelledby="modalAndamentoLabel{{ $appliedJob->id }}" aria-hidden="true">
+                           <div class="modal-dialog modal-lg modal-dialog-centered">
+                               <div class="modal-content">
+                                   <div class="modal-header">
+                                       <h5 class="modal-title" id="modalAndamentoLabel{{ $appliedJob->id }}">Andamento da candidatura</h5>
+                                       <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                                   </div>
+                                   <div class="modal-body">
+                                       <h6 class="fw-bold mb-3">Vaga: {{ $appliedJob->job->job_title }}</h6>
+                                       <p><strong>Status atual:</strong> <span class="badge bg-light-{{ \App\Models\JobApplication::STATUS_COLOR[$appliedJob->status] }} text-uppercase">{{ __("messages.common." . strtolower(\App\Models\JobApplication::STATUS[$appliedJob->status])) }}</span></p>
+                                       <p><strong>Empresa:</strong> {{ $appliedJob->job->company->user->full_name ?? '-' }}</p>
+                                       <p><strong>Data de aplicação:</strong> {{ (!empty($appliedJob->created_at)) ? \Carbon\Carbon::parse($appliedJob->created_at)->translatedFormat('d M Y')  : __('messages.n/a') }}</p>
+                                       <p><strong>Salário esperado:</strong> {{ (!empty($appliedJob->expected_salary)) ? number_format($appliedJob->expected_salary)   : __('messages.n/a') }} {{ $appliedJob->job->currency->currency_icon ?? 'R$' }}</p>
+                                       <p><strong>Tipo de vaga:</strong> {{ $appliedJob->job->jobType->name ?? '-' }}</p>
+                                       <p><strong>Localização:</strong> {{ $appliedJob->job->city_name ?? 'Não informado' }}</p>
+                                       <hr>
+                                       <p class="text-muted">Aqui você pode acompanhar o status da sua candidatura e outras informações relevantes. (Personalize este conteúdo conforme sua lógica de etapas/histórico)</p>
+                                   </div>
+                                   <div class="modal-footer">
+                                       <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+                                   </div>
+                               </div>
+                           </div>
+                       </div>
                    </div>
                 @endforeach
             </div>
