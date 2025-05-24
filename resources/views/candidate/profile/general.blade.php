@@ -24,21 +24,9 @@
                         {{ Form::text('last_name', $user->last_name, ['class' => 'form-control ', 'required', 'placeholder' => __('messages.candidate.last_name')]) }}
                     </div>
                     <div class="col-xl-6 col-md-6  col-sm-6  mb-5">
-                        {{ Form::label('email', __('messages.company.email') . ':', ['class' => 'form-label']) }}
+                        {{ Form::label('email', __('messages.candidate.email') . ':', ['class' => 'form-label']) }}
                         <span class="required"></span>
                         {{ Form::email('email', isset($user) ? $user->email : null, ['class' => 'form-control ', 'required', 'placeholder' => __('messages.company.email')]) }}
-                    </div>
-                    <div class="col-xl-6 col-md-6 col-sm-6 mb-5">
-                        {{ Form::label('father_name', __('messages.candidate.father_name') . ':', ['class' => 'form-label']) }}
-                        <span class="required"></span>
-                        {{ Form::text('father_name', $user->candidate->father_name, ['class' => 'form-control', 'required', 'placeholder' => __('messages.candidate.father_name')]) }}
-                    </div>
-                    <div class="col-xl-6 col-md-6 col-sm-6 mb-5">
-                        {{ Form::label('dob', __('messages.candidate.birth_date') . ':', ['class' => 'form-label']) }}
-                        <input type="text" name="dob" id="birthDate"
-                            class="form-control {{ getLoggedInUser()->theme_mode ? 'bg-light' : 'bg-white' }}"
-                            autocomplete="off" placeholder="{{ __('messages.candidate.birth_date') }}"
-                            value="{{ $user->dob }}">
                     </div>
                     <div class="col-sm-6 mb-5">
                         {{ Form::label('gender', __('messages.candidate.gender') . ':', ['class' => 'form-label']) }}
@@ -73,25 +61,46 @@
                         {{ Form::select('marital_status_id', $data['maritalStatus'], isset($user->candidate->marital_status_id) ? $user->candidate->marital_status_id : null, ['class' => 'form-select ', 'id' => 'maritalStatusId', 'required']) }}
 
                     </div>
+                    {{-- Remover campos antigos de país, estado e cidade --}}
                     <div class="col-xl-6 col-md-6 col-sm-12 mb-5">
                         {{ Form::label('nationality', __('messages.candidate.nationality') . ':', ['class' => 'form-label']) }}
                         {{ Form::text('nationality', isset($user->candidate->nationality) ? $user->candidate->nationality : null, ['class' => 'form-control ', 'placeholder' => __('messages.candidate.nationality')]) }}
                     </div>
-                    <div class="col-xl-6 col-md-6 col-sm-12 mb-5">
-                        {{ Form::label('national_id_card', __('messages.candidate.national_id_card') . ':', ['class' => 'form-label']) }}
-                        {{ Form::text('national_id_card', isset($user->candidate->national_id_card) ? $user->candidate->national_id_card : null, ['class' => 'form-control ', 'placeholder' => __('messages.candidate.national_id_card')]) }}
+                    {{-- Bloco de endereço ÚNICO --}}
+                    <div class="row mb-5">
+                        <div class="col-xl-4 col-md-6 col-sm-12 mb-3">
+                            {{ Form::label('cep', 'CEP:', ['class' => 'form-label']) }}
+                            <div class="input-group">
+                                <input type="text" name="cep" id="cep" class="form-control" maxlength="9" placeholder="00000-000" value="{{ old('cep') }}">
+                                <button class="btn btn-outline-secondary" type="button" id="buscarCep" title="Buscar endereço">
+                                    <i class="fa fa-search"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="col-xl-8 col-md-6 col-sm-12 mb-3">
+                            {{ Form::label('street', 'Rua:', ['class' => 'form-label']) }}
+                            <input type="text" name="street" id="street" class="form-control" placeholder="Rua" value="{{ old('street') }}" disabled>
+                        </div>
+                        <div class="col-xl-2 col-md-4 col-sm-6 mb-3">
+                            {{ Form::label('number', 'Número:', ['class' => 'form-label']) }}
+                            <input type="text" name="number" id="number" class="form-control" placeholder="Número" value="{{ old('number') }}" disabled>
+                        </div>
+                        <div class="col-xl-4 col-md-4 col-sm-6 mb-3">
+                            {{ Form::label('neighborhood', 'Bairro:', ['class' => 'form-label']) }}
+                            <input type="text" name="neighborhood" id="neighborhood" class="form-control" placeholder="Bairro" value="{{ old('neighborhood') }}" disabled>
+                        </div>
+                        <div class="col-xl-4 col-md-4 col-sm-6 mb-3">
+                            {{ Form::label('city', 'Cidade:', ['class' => 'form-label']) }}
+                            <input type="text" name="city" id="city" class="form-control" placeholder="Cidade" value="{{ old('city') }}" disabled>
+                        </div>
+                        <div class="col-xl-2 col-md-4 col-sm-6 mb-3">
+                            {{ Form::label('state', 'Estado:', ['class' => 'form-label']) }}
+                            <input type="text" name="state" id="state" class="form-control" placeholder="UF" maxlength="2" value="{{ old('state') }}" disabled>
+                        </div>
                     </div>
                     <div class="col-xl-6 col-md-6 col-sm-12 mb-5">
                         {{ Form::label('country', __('messages.company.country') . ':', ['class' => 'form-label']) }}
-                        {{ Form::select('country_id', $data['countries'], null, ['class' => 'form-select ', 'id' => 'countryId', 'placeholder' => __('messages.company.select_country')]) }}
-                    </div>
-                    <div class="col-xl-6 col-md-6 col-sm-12 mb-5">
-                        {{ Form::label('state', __('messages.company.state') . ':', ['class' => 'form-label']) }}
-                        {{ Form::select('state_id', isset($states) && $states != null ? $states : [], null, ['id' => 'stateId', 'class' => 'form-select', 'placeholder' => __('messages.company.select_state')]) }}
-                    </div>
-                    <div class="col-xl-6 col-md-6 col-sm-12 mb-5">
-                        {{ Form::label('city', __('messages.company.city') . ':', ['class' => 'form-label']) }}
-                        {{ Form::select('city_id', isset($cities) && $cities != null ? $cities : [], null, ['class' => 'form-select ', 'id' => 'cityId', 'placeholder' => __('messages.company.select_city')]) }}
+                        {{ Form::select('country_id', $data['countries'], null, ['class' => 'form-select ', 'id' => 'countryId', 'placeholder' => __('messages.company.select_country'), 'disabled' => 'disabled']) }}
                     </div>
                     <div class="col-sm-6 mb-5 mobile-itel-width">
                         {{ Form::label('phone', __('messages.candidate.phone') . ':', ['class' => 'form-label']) }}
@@ -105,10 +114,6 @@
                     </div>
 
                     <div class="col-xl-6 col-md-6 col-sm-12 mb-5">
-                        {{ Form::label('experience', __('messages.candidate.experience') . ':', ['class' => 'form-label']) }}
-                        {{ Form::text('experience', isset($user->candidate->experience) ? $user->candidate->experience : null, ['class' => 'form-control', 'min' => '0', 'max' => '15', 'placeholder' => __('messages.candidate.experience'), 'onkeyup' => 'if (/\D/g.test(this.value)) this.value = this.value.replace(/\D/g,"")']) }}
-                    </div>
-                    <div class="col-xl-6 col-md-6 col-sm-12 mb-5">
                         {{ Form::label('career_level', __('messages.candidate.career_level') . ':', ['class' => 'form-label']) }}
                         {{ Form::select('career_level_id', $data['careerLevel'], isset($user->candidate->career_level_id) ? $user->candidate->career_level_id : null, ['class' => 'form-select', 'id' => 'careerLevelId', 'placeholder' => __('messages.company.select_career_level')]) }}
                     </div>
@@ -120,19 +125,6 @@
                         {{ Form::label('functional_area', __('messages.candidate.functional_area') . ':', ['class' => 'form-label']) }}
                         {{ Form::select('functional_area_id', $data['functionalArea'], isset($user->candidate->functional_area_id) ? $user->candidate->functional_area_id : null, ['class' => 'form-select', 'id' => 'functionalAreaId', 'placeholder' => __('messages.company.select_functional_area')]) }}
                     </div>
-                    <div class="col-xl-6 col-md-6 col-sm-12 mb-5">
-                        {{ Form::label('current_salary', __('messages.candidate.current_salary') . ':', ['class' => 'form-label']) }}
-                        {{ Form::text('current_salary', isset($user->candidate->current_salary) ? $user->candidate->current_salary : null, ['class' => 'form-control', 'placeholder' => __('messages.candidate.current_salary')]) }}
-                    </div>
-                    <div class="col-xl-6 col-md-6 col-sm-12 mb-5">
-                        {{ Form::label('expected_salary', __('messages.candidate.expected_salary') . ':', ['class' => 'form-label']) }}
-                        {{ Form::text('expected_salary', isset($user->candidate->expected_salary) ? $user->candidate->expected_salary : null, ['class' => 'form-control', 'placeholder' => __('messages.candidate.expected_salary')]) }}
-                    </div>
-                    <div class="col-xl-6 col-md-6 col-sm-12 mb-5">
-                        {{ Form::label('salary_currency', __('messages.candidate.salary_currency') . ':', ['class' => 'form-label']) }}
-                        {{ Form::select('salary_currency', $data['currency'], isset($user->candidate->salary_currency) ? $user->candidate->salary_currency : null, ['class' => 'form-select', 'id' => 'salaryCurrencyId', 'placeholder' => __('messages.company.select_currency')]) }}
-                    </div>
-
                     <div class="col-xl-6 col-md-6 col-sm-12 mb-5">
                         {{ Form::label('immediate_available', __('messages.candidate.immediate_available') . ':', ['class' => 'form-label']) }}
                         <br>
@@ -229,10 +221,8 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-xl-12 col-md-6 col-sm-12 mb-5">
-                        {{ Form::label('address', __('messages.candidate.address') . ':', ['class' => 'form-label']) }}
-                        {{ Form::textarea('address', isset($user->candidate->address) ? $user->candidate->address : null, ['class' => 'form-control', 'rows' => '5', 'placeholder' => __('messages.candidate.address')]) }}
-                    </div>
+                    {{-- Campo oculto para endereço completo --}}
+                    <input type="hidden" name="address" id="address" value="{{ old('address', isset($user->candidate->address) ? $user->candidate->address : null) }}">
 
                     <!-- Submit Field -->
                     <div class="d-flex justify-content-end">
@@ -250,7 +240,7 @@
     <script>
         var phoneNo = "{{ old('region_code') . old('phone') }}";
     </script>
-    {{--    <script src="{{mix('assets/js/custom/input_price_format.js')}}"></script> --}}
-    {{--    <script src="{{mix('assets/js/candidate-profile/candidate-general.js')}}"></script> --}}
-    {{--    <script src="{{ mix('assets/js/custom/phone-number-country-code.js') }}"></script> --}}
+       {{-- <script src="{{mix('assets/js/custom/input_price_format.js')}}"></script> --}}
+       <script src="{{ asset('assets/js/candidates/candidate-profile/candidate-general.js') }}"></script>
+       {{-- <script src="{{ mix('assets/js/custom/phone-number-country-code.js') }}"></script> --}}
 @endpush

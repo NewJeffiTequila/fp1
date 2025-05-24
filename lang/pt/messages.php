@@ -859,6 +859,7 @@ return [
         'reported_employer' => 'Recrutador Relatado',
         'employee' => 'Empregada',
         'expired_job' => 'Emprego expirado',
+        'email' => 'Email',
     ],
     'candidate_dashboard' => [
         'location_information' => 'Informações de localização não disponíveis.',
