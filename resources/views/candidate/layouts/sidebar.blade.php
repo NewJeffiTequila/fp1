@@ -3,8 +3,8 @@
         <li class="nav-item {{ Request::is('candidate/dashboard*') ? 'active' : ''}}">
             <a class="nav-link d-flex align-items-center py-3" aria-current="page"
                href="{{ route('dashboard') }}">
-                <span class="horizontal-menu-icon"><i class="fab fa-dashcube"></i></span>
-                <span class="horizontal-menu-title">Minha Conta</span>
+                <span class="horizontal-menu-icon"><i class="fas fa-user-circle"></i></span>
+                <span class="horizontal-menu-title">{{ __('messages.my_account') }}</span>
             </a>
         </li>
         <li class="nav-item {{ Request::is('candidate/profile*') ? 'active' : ''}}">

@@ -5,7 +5,7 @@
         <a href="{{ route('front.home') }}"  target="_blank"
            class="text-decoration-none horizontal-sidebar-logo d-flex align-items-center {{ checkLanguageSession() == 'ar' ? 'ps-xl-8' : 'pe-xl-8' }}">
             <div class="image image-mini {{ checkLanguageSession() == 'ar' ? 'ms-3' : 'me-3' }}">
-                <img src="{{getLogoUrl()}}"
+                <img src="{{getFavicon()}}"
                      class="img-fluid" alt="profile image">
             </div>
             <span class="text-gray-900 fs-4 d-none d-sm-block"> {{ getAppName() }}</span>

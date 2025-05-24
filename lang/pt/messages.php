@@ -2,6 +2,7 @@
 
 return [
     'dashboard' => 'Painel',
+    'my_account' => 'Minha conta',
     'payment_failed' => 'Pagamento falhou.',
     'job_categories' => 'Categorias de vagas',
     'settings' => 'Configurações',

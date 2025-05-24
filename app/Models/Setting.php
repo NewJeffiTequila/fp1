@@ -28,6 +28,7 @@ use Spatie\MediaLibrary\InteractsWithMedia;
  * @mixin \Eloquent
  *
  * @property-read mixed $logo_url
+ * @property-read mixed $favicon_url
  * @property-read \Illuminate\Database\Eloquent\Collection|\Spatie\MediaLibrary\Models\Media[] $media
  * @property-read int|null $media_count
  */
@@ -86,6 +87,11 @@ class Setting extends Model implements HasMedia
             return $media->getFullUrl();
         }
 
+        return asset($this->value);
+    }
+
+    public function getFaviconUrlAttribute()
+    {
         return asset($this->value);
     }
 

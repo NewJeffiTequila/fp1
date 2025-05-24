@@ -189,6 +189,23 @@ if (! function_exists('getLogoUrl')) {
     }
 }
 
+//favicon
+
+if (! function_exists('getFavicon')) {
+    function getFavicon()
+    {
+     
+        static $favicon;
+
+        if (empty($favicon)) {
+            $favicon = Setting::where('key', '=', 'favicon')->first();
+        }
+
+        return $favicon->favicon_url;
+    }
+}
+
+
 if (! function_exists('getAppName')) {
     function getAppName()
     {
