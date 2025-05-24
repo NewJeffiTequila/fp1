@@ -21,14 +21,26 @@
         <div class="content1 with-padding">
             <div class="row mt-5 position-relative">
                 @foreach($appliedJobs as $appliedJob)
-                   @php
-                       // Exemplo fictício de progresso (você pode ajustar conforme sua lógica real)
-                       $totalEtapas = 5;
-                       $etapaAtual = rand(1, $totalEtapas); // Substitua por $appliedJob->progress ou similar se existir
-                   @endphp
                    <div>
                        <div class="col-12 col-sm-6 col-md-6 col-xl-6 mb-4">
-                           <div class="h-100 shadow rounded card p-0 border-0" style="background: #fff;">
+                           <div class="h-100 rounded card p-0 border-0 shadow-sm" style="background: #fff;">
+                               {{-- Banner de status no topo --}}
+                               @php
+                                   $statusKey = strtolower(\App\Models\JobApplication::STATUS[$appliedJob->status]);
+                                   $statusMap = [
+                                       'applied' => ['text' => 'Candidatura enviada', 'class' => 'bg-primary text-white', 'icon' => 'fa-paper-plane'],
+                                       'hired' => ['text' => 'Você foi contratado!', 'class' => 'bg-success text-white', 'icon' => 'fa-check-circle'],
+                                       'declined' => ['text' => 'Você não avançou nesse processo', 'class' => 'bg-danger bg-opacity-10 text-danger', 'icon' => 'fa-times-circle'],
+                                       'drafted' => ['text' => 'Rascunho', 'class' => 'bg-secondary text-white', 'icon' => 'fa-pencil-alt'],
+                                       'ongoing' => ['text' => 'Em andamento', 'class' => 'bg-info text-white', 'icon' => 'fa-spinner'],
+                                       'closed' => ['text' => 'Vaga encerrada pela empresa', 'class' => 'bg-secondary bg-opacity-75 text-white', 'icon' => 'fa-lock'],
+                                   ];
+                                   $statusData = $statusMap[$statusKey] ?? ['text' => ucfirst($statusKey), 'class' => 'bg-light', 'icon' => 'fa-info-circle'];
+                               @endphp
+                               <div class="rounded-top px-3 py-2 d-flex align-items-center {{ $statusData['class'] }}" style="min-height:40px;">
+                                   <i class="fas {{ $statusData['icon'] }} me-2"></i>
+                                   <span class="fw-bold" style="font-size:1rem;">{{ $statusData['text'] }}</span>
+                               </div>
                                <div class="card-body p-4">
                                    <div class="d-flex align-items-center mb-3">
                                        @if(!empty($appliedJob->job->company->company_url))
@@ -47,7 +59,6 @@
                                        <a href="{{ route('front.job.details',$appliedJob->job->job_id) }}" target="_blank" class="fw-bold text-dark" style="font-size:1.15rem;">{{ $appliedJob->job->job_title }}</a>
                                    </div>
                                    <div class="mb-2 d-flex flex-wrap gap-2 align-items-center">
-                                       <span class="badge bg-light-{{ \App\Models\JobApplication::STATUS_COLOR[$appliedJob->status] }} text-uppercase me-2" style="font-size:1.1rem;padding:8px 18px;letter-spacing:1px;">{{ __("messages.common." . strtolower(\App\Models\JobApplication::STATUS[$appliedJob->status])) }}</span>
                                        @if($appliedJob->job->jobType)
                                            <span class="badge bg-secondary text-white">{{ $appliedJob->job->jobType->name }}</span>
                                        @endif
@@ -89,7 +100,7 @@
                                    </div>
                                    <div class="modal-body">
                                        <h6 class="fw-bold mb-3">Vaga: {{ $appliedJob->job->job_title }}</h6>
-                                       <p><strong>Status atual:</strong> <span class="badge bg-light-{{ \App\Models\JobApplication::STATUS_COLOR[$appliedJob->status] }} text-uppercase">{{ __("messages.common." . strtolower(\App\Models\JobApplication::STATUS[$appliedJob->status])) }}</span></p>
+                                       <p><strong>Status atual:</strong> <span class="badge bg-light-{{ \App\Models\JobApplication::STATUS_COLOR[$appliedJob->status] }} text-uppercase">{{ $statusData['text'] }}</span></p>
                                        <p><strong>Empresa:</strong> {{ $appliedJob->job->company->user->full_name ?? '-' }}</p>
                                        <p><strong>Data de aplicação:</strong> {{ (!empty($appliedJob->created_at)) ? \Carbon\Carbon::parse($appliedJob->created_at)->translatedFormat('d M Y')  : __('messages.n/a') }}</p>
                                        <p><strong>Salário esperado:</strong> {{ (!empty($appliedJob->expected_salary)) ? number_format($appliedJob->expected_salary)   : __('messages.n/a') }} {{ $appliedJob->job->currency->currency_icon ?? 'R$' }}</p>
