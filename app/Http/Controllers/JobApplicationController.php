@@ -95,7 +95,7 @@ class JobApplicationController extends AppBaseController
         $jobApplication = JobApplication::with(['candidate.user', 'job'])->findOrFail($id);
         $candidateUserId = $jobApplication->candidate->user->id;
         $jobTitle = $jobApplication->job->job_title;
-        if (! in_array($jobApplication->status, [JobApplication::REJECTED, JobApplication::COMPLETE])) {
+        if ($jobApplication->status != JobApplication::COMPLETE) {
             $jobApplication->update(['status' => $status]);
 
             $status == JobApplication::REJECTED ? NotificationSetting::where('key', 'CANDIDATE_REJECTED_FOR_JOB')->first()->value == 1 ?

@@ -41,31 +41,50 @@
         aria-labelledby="dropdownMenuButton1">
         <li>
             <input type="hidden" name="data-job-id" value="{{$this->jobId}}" id="dataJobId">
-            @if(!$isCompleted && !$isRejected)
+            @if(!$isCompleted)
                 @if(!$isShortlisted)
                     <a href="javascript:void(0)" class="btn btn-sm dropdown-item job-application-short-list"
-                       data-id="{{$row->id}}">{{__('messages.common.shortlist')}}</a>
+                       data-id="{{$row->id}}"
+                       title="{{ __('messages.employer_actions.change_stage_tooltip') }}">
+                        <i class="fas fa-random me-1"></i> {{ __('messages.employer_actions.change_stage') }}
+                    </a>
                 @else
                     @if(!$isJobExpiry)
                         <a href="javascript:void(0)" class="btn btn-sm dropdown-item change-job-stage"
                            data-id="{{$row->id}}"
-                           data-stage-id="{{$jobStageId}}">{{__('messages.job_stage.job_stage')}}</a>
+                           data-stage-id="{{$jobStageId}}"
+                           title="{{ __('messages.employer_actions.change_stage_tooltip') }}">
+                            <i class="fas fa-random me-1"></i> {{ __('messages.employer_actions.change_stage') }}
+                        </a>
                     @endif
                 @endif
 
                 @if(!$isApplied)
                     <a href="javascript:void(0)" class="btn btn-sm dropdown-item job-application-action-completed"
-                       data-id="{{$row->id}}">{{__('messages.common.selected')}}</a>
+                       data-id="{{$row->id}}"
+                       title="{{ __('messages.employer_actions.select_tooltip') }}">
+                        <i class="fas fa-user-check me-1"></i> {{ __('messages.employer_actions.select') }}
+                    </a>
                 @endif
-                <a href="javascript:void(0)" class="btn btn-sm dropdown-item job-application-action-decline"
-                   data-id="{{$row->id}}">{{__('messages.common.rejected')}}</a>
-                @if($isJobStage && !$isRejected && !$isJobExpiry)
+                @if(!$isRejected)
+                    <a href="javascript:void(0)" class="btn btn-sm dropdown-item job-application-action-decline"
+                       data-id="{{$row->id}}"
+                       title="{{ __('messages.employer_actions.reject_tooltip') }}">
+                        <i class="fas fa-user-times me-1"></i> {{ __('messages.employer_actions.reject') }}
+                    </a>
+                @endif
+                @if($isJobStage && !$isJobExpiry)
                     <a  href="{{route('view.slot.screen', ['jobId'=>$this->jobId, 'jobApplicationId'=>$row->id])}}"
-                       class="btn btn-sm dropdown-item">{{__('messages.job_stage.slots')}}</a>
+                       class="btn btn-sm dropdown-item">
+                        <i class="fas fa-calendar-alt me-1"></i> {{__('messages.job_stage.slots')}}
+                    </a>
                 @endif
             @endif
             <a href="javascript:void(0)" class="btn btn-sm dropdown-item job-application-action-delete"
-               data-id="{{$row->id}}">{{__('messages.common.delete')}}</a>
+               data-id="{{$row->id}}"
+               title="{{ __('messages.employer_actions.delete_tooltip') }}">
+                <i class="fas fa-trash-alt me-1"></i> {{ __('messages.employer_actions.delete') }}
+            </a>
         </li>
     </ul>
 </div>

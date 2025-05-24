@@ -203,7 +203,7 @@ return [
         'reason' => 'Razão',
         'you_cancel_slot_date' => 'Você cancela este espaço para a data',
         'and_time' => 'e tempo',
-        'select_job_stage' => 'Selecionar estágio do emprego',
+        'select_job_stage' => 'Selecionar etapa do processo',
         'process' => 'Em processamento...',
         'are_you_sure' => 'Tem certeza de que deseja excluir isso',
         'no_cancel' => 'Não, Cancelar',
@@ -311,7 +311,7 @@ return [
     ],
 
     'employer' => [
-        'job_stage' => 'Estágios de Emprego',
+        'job_stage' => 'Etapas do processo',
         'job_stage_desc' => 'Descrição',
     ],
 
@@ -1204,19 +1204,19 @@ return [
     ],
 
     'job_stage' => [
-        'job_stage' => 'Estágio de emprego',
-        'new_job_stage' => 'Novo estágio de emprego',
-        'edit_job_stage' => 'Editar Estágio de Emprego',
+        'job_stage' => 'Etapa do processo',
+        'new_job_stage' => 'Nova etapa do processo',
+        'edit_job_stage' => 'Editar etapa do processo',
         'job_stage_detail' => 'Detalhe da etapa do emprego',
-        'no_job_stage_available' => 'Nenhum estágio de emprego disponível',
-        'no_job_stage_found' => 'Nenhum estágio de emprego encontrado',
+        'no_job_stage_available' => 'Nenhuma etapa de emprego disponível',
+        'no_job_stage_found' => 'Nenhuma etapa de emprego encontrada',
         'slots' => 'Slots',
         'add_slots' => 'Adicionar Slots',
         'send_slots' => 'Enviar slots',
-        'choose_slots' => 'Choose Slot',
-        'time' => 'Time',
+        'choose_slots' => 'Escolher slot',
+        'time' => 'Hora',
         'date' => 'Data',
-        'batch' => 'Batch',
+        'batch' => 'Lote',
         'history' => 'História',
         'slot_preference' => 'Preferência de slot',
         'reject_all_slot' => 'Rejeitar todos os slots',
@@ -1376,7 +1376,7 @@ return [
         'job_stage_change' => 'Fase de emprego alterada com sucesso.',
         'job_stage_update' => 'Fase de emprego atualizada com sucesso.',
         'job_stage_retrieve' => 'Fase de emprego recuperada com sucesso.',
-        'job_stage_cant_delete' => 'O estágio de emprego não pode ser excluído.',
+        'job_stage_cant_delete' => 'A etapa do processo não pode ser excluída. ',  
         'job_stage_delete' => 'Fase de emprego excluída com sucesso.',
         'job_stage_save' => 'Fase de emprego salva com sucesso.',
         'slot_already_taken' => 'Slot já foi ocupado',
@@ -1544,7 +1544,6 @@ return [
         'verify_google_recaptcha' => 'Você deve verificar o Google recaptcha.',
         'verify_e-mail' => 'Por favor, verifique seu endereço de e-mail.',
         'account_not_active' => 'Sua conta não está ativa. Por favor, contate o administrador.',
-
     ],
     'pending_jobs' => [
         'job_approved' => 'Aprovação do Emprego',
@@ -1559,5 +1558,15 @@ return [
         'reason' => 'Motivo',
         'suspended' => 'Suspenso',
         'unlimited_plan' => 'Plano ilimitado',
+    ],
+    'employer_actions' => [
+        'change_stage' => 'Alterar etapa do processo',
+        'change_stage_tooltip' => 'Defina em qual etapa do processo o candidato está',
+        'select' => 'Marcar como Selecionado',
+        'select_tooltip' => 'Indica que o candidato foi selecionado',
+        'reject' => 'Marcar como Rejeitado',
+        'reject_tooltip' => 'Indica que o candidato foi rejeitado',
+        'delete' => 'Remover candidatura',
+        'delete_tooltip' => 'Remove a candidatura deste candidato',
     ],
 ];
