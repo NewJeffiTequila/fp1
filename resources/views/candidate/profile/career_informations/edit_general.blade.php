@@ -29,21 +29,6 @@
         {{ Form::label('skillId', __('messages.candidate.candidate_skill') . ':', ['class' => 'form-label ']) }}
         <span class="required"></span>
         {{ Form::select('candidateSkills[]', $data['skills'], count($candidateSkills) > 0 ? $candidateSkills : null, ['class' => 'form-select ', 'id' => 'cvSkillId', 'multiple' => true, 'required']) }}
-
-    </div>
-
-    <div class="col-sm-12 mb-5">
-        {{ Form::label('country', __('messages.company.country') . ':', ['class' => 'form-label ']) }}
-        <span class="required"></span>
-        {{ Form::select('country_id', $data['countries'], null, ['id' => 'candidateCountryId', 'class' => 'form-select io-select2', 'data-control' => 'select2', 'placeholder' => __('messages.company.select_country'), 'required']) }}
-    </div>
-    <div class="col-sm-12 mb-5">
-        {{ Form::label('state', __('messages.company.state') . ':', ['class' => 'form-label']) }}
-        {{ Form::select('state_id', [], null, ['id' => 'candidateStateId', 'class' => 'form-select io-select2', 'data-control' => 'select2', 'placeholder' => __('messages.company.select_state')]) }}
-    </div>
-    <div class="col-sm-12 mb-5">
-        {{ Form::label('city', __('messages.company.city') . ':', ['class' => 'form-label']) }}
-        {{ Form::select('city_id', [], null, ['id' => 'candidateCityId', 'class' => 'form-select io-select2', 'data-control' => 'select2', 'placeholder' => __('messages.company.select_city')]) }}
     </div>
 </div>
 <div class="d-flex justify-content-end">
@@ -52,3 +37,19 @@
         class="btn btn-secondary me-2">{{ __('messages.common.cancel') }}</button>
 </div>
 {{ Form::close() }}
+
+@push('css')
+    <link rel="stylesheet" href="{{ asset('assets/plugins/select2/css/select2.min.css') }}">
+@endpush
+
+@push('scripts')
+    <script src="{{ asset('assets/plugins/select2/js/select2.min.js') }}"></script>
+    <script>
+        $(document).ready(function() {
+            $('#cvSkillId').select2({
+                placeholder: "Selecione as habilidades",
+                width: '100%'
+            });
+        });
+    </script>
+@endpush

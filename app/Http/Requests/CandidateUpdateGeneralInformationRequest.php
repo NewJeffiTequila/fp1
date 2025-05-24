@@ -23,7 +23,7 @@ class CandidateUpdateGeneralInformationRequest extends FormRequest
             'candidateSkills' => 'required',
             'first_name' => 'required|max:150',
             'last_name' => 'required|max:150',
-            'phone' => 'nullable|min:10|max:10',
+            'phone' => 'nullable|min:10|max:11',
         ];
     }
 }

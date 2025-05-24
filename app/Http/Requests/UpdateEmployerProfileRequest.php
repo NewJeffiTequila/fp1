@@ -26,7 +26,7 @@ class UpdateEmployerProfileRequest extends FormRequest
         $id = Auth::user()->id;
         $rules = [
             'first_name' => 'required|max:180',
-            'phone' => 'nullable|min:10|max:10',
+            'phone' => 'nullable|min:10|max:11',
             'email' => 'required|email|unique:users,email,'.$id.'|regex:/^[\w\-\.\+]+\@[a-zA-Z0-9\.\-]+\.[a-zA-z0-9]{2,4}$/',
             'image' => 'nullable|mimes:jpeg,jpg,png',
         ];
