@@ -4,7 +4,7 @@
     <div class="aside-menu-container__aside-logo flex-column-auto">
         <a data-turbo="false" href="{{ url('/') }}" target="_blank" data-toggle="tooltip" data-placement="right"
             class="text-decoration-none sidebar-logo image image-mini" title="{{ getAppName() }}">
-            <img src="{{ getLogoUrl() }}" alt="Logo" width="70px" height="30px" alt="Logo"
+            <img src="{{ getFavicon() }}" alt="Logo" width="70px" height="30px" alt="Logo"
                 class="img-fluid new-logo-image" />
             <span class="navbar-brand-name text-dark text-decoration-none logo ps-2" tooltip= "{{ getAppName() }}">
                 {!! substr(strip_tags(getAppName()), 0, 15) . (strlen(getAppName()) > 15 ? '...' : '') !!}</span>
