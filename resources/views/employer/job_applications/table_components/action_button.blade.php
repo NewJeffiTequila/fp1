@@ -74,10 +74,10 @@
                     </a>
                 @endif
                 @if($isJobStage && !$isJobExpiry)
-                    <a  href="{{route('view.slot.screen', ['jobId'=>$this->jobId, 'jobApplicationId'=>$row->id])}}"
+                    {{-- <a  href="{{route('view.slot.screen', ['jobId'=>$this->jobId, 'jobApplicationId'=>$row->id])}}"
                        class="btn btn-sm dropdown-item">
                         <i class="fas fa-calendar-alt me-1"></i> {{__('messages.job_stage.slots')}}
-                    </a>
+                    </a> --}}
                 @endif
             @endif
             <a href="javascript:void(0)" class="btn btn-sm dropdown-item job-application-action-delete"

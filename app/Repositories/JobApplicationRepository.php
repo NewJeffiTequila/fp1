@@ -144,7 +144,7 @@ class JobApplicationRepository extends BaseRepository
             $headers = [
                 'Content-Type' => $documentMedia->mime_type,
                 'Content-Description' => 'File Transfer',
-                'Content-Disposition' => "attachment; filename={$documentMedia->file_name}",
+                'Content-Disposition' => "inline; filename={$documentMedia->file_name}",
                 'filename' => $documentMedia->file_name,
             ];
 

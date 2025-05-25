@@ -53,11 +53,6 @@ class JobApplicationTable extends LivewireTableComponent
                 ->searchable()
                 ->view('employer.job_applications.table_components.candidate_name'),
 
-            Column::make(__('messages.candidate.expected_salary'), 'expected_salary')
-                ->sortable()
-                ->searchable()
-                ->view('employer.job_applications.table_components.expected_salary'),
-
             Column::make(__('messages.job_application.application_date'), 'created_at')
                 ->sortable()
                 ->searchable()
