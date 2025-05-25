@@ -39,15 +39,17 @@ function loadJobApplicationData() {
                 }
                 let nextStage = parseInt(current_stage) + parseInt(1);
                 let jobStageAttr = $('#jobStageId')
+                jobStageAttr.select2('destroy');
                 jobStageAttr.empty();
                 jobStageAttr.append(`<option value="">${Lang.get('js.select_job_stage')}</option>`);
                 let stageIndex = Object.keys(data.job_stages)[0];
                 $.each(data.job_stages, function (key, val) {
-                    let disabled = (data.current_stage_cleared == true && nextStage != stageIndex) || (data.current_stage_cleared == false && current_stage != stageIndex) ? 'disabled' : '';
-                    jobStageAttr.
-                        append(
-                            `<option value="${key}" ${disabled}>${val}</option>`);
+                    jobStageAttr.append(`<option value="${key}">${val}</option>`);
                     stageIndex++;
+                });
+                jobStageAttr.select2({
+                    width: '100%',
+                    dropdownParent: $('#changeJobStageModal'),
                 });
 
                 //selection and show modal

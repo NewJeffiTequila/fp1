@@ -1,5 +1,4 @@
 $(function() {
-    alert('JS carregado!'); // Debug: ver se o JS está sendo carregado
 
     function loadCandidateGeneralData() {
         if (!$('#birthDate').length && !$('#availableAt').length){

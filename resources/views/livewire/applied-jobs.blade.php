@@ -37,9 +37,16 @@
                                    ];
                                    $statusData = $statusMap[$statusKey] ?? ['text' => ucfirst($statusKey), 'class' => 'bg-light', 'icon' => 'fa-info-circle'];
                                @endphp
-                               <div class="rounded-top px-3 py-2 d-flex align-items-center {{ $statusData['class'] }}" style="min-height:40px;">
-                                   <i class="fas {{ $statusData['icon'] }} me-2"></i>
-                                   <span class="fw-bold" style="font-size:1rem;">{{ $statusData['text'] }}</span>
+                               <div class="rounded-top px-3 py-2 d-flex flex-column align-items-start {{ $statusData['class'] }}" style="min-height:40px;">
+                                   @if($statusKey === 'ongoing' && !empty($appliedJob->jobStage))
+                                       <span class="fw-normal" style="font-size:0.95rem;">Etapa do processo:</span>
+                                       <span class="fw-bold" style="font-size:1.15rem;">{{ $appliedJob->jobStage->name }}</span>
+                                   @else
+                                       <span class="fw-bold" style="font-size:1rem;">
+                                           <i class="fas {{ $statusData['icon'] }} me-2"></i>
+                                           {{ $statusData['text'] }}
+                                       </span>
+                                   @endif
                                </div>
                                <div class="card-body p-4">
                                    <div class="d-flex align-items-center mb-3">
@@ -101,6 +108,9 @@
                                    <div class="modal-body">
                                        <h6 class="fw-bold mb-3">Vaga: {{ $appliedJob->job->job_title }}</h6>
                                        <p><strong>Status atual:</strong> <span class="badge bg-light-{{ \App\Models\JobApplication::STATUS_COLOR[$appliedJob->status] }} text-uppercase">{{ $statusData['text'] }}</span></p>
+                                       @if($statusKey === 'ongoing' && !empty($appliedJob->jobStage))
+                                           <p><strong>Etapa do processo:</strong> {{ $appliedJob->jobStage->name }}</p>
+                                       @endif
                                        <p><strong>Empresa:</strong> {{ $appliedJob->job->company->user->full_name ?? '-' }}</p>
                                        <p><strong>Data de aplicação:</strong> {{ (!empty($appliedJob->created_at)) ? \Carbon\Carbon::parse($appliedJob->created_at)->translatedFormat('d M Y')  : __('messages.n/a') }}</p>
                                        <p><strong>Salário esperado:</strong> {{ (!empty($appliedJob->expected_salary)) ? number_format($appliedJob->expected_salary)   : __('messages.n/a') }} {{ $appliedJob->job->currency->currency_icon ?? 'R$' }}</p>
