@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Support\Facades\Log;
 
 class WebRegisterRequest extends FormRequest
 {
@@ -26,7 +27,14 @@ class WebRegisterRequest extends FormRequest
             'privacyPolicy' => 'required',
         ];
 
-        if (getSettingValue('enable_google_recaptcha')) {
+        $isRecaptchaEnabled = getSettingValue('enable_google_recaptcha');
+        Log::info('Verificando o reCAPTCHA...', [
+            'is_enabled' => $isRecaptchaEnabled,
+            'g_recaptcha_response' => $this->input('g-recaptcha-response'),
+            'ip' => $this->ip(),
+        ]);
+
+        if ($isRecaptchaEnabled) {
             $rules['g-recaptcha-response'] = 'required';
         }
 
