@@ -2,7 +2,7 @@
     <div class="col-xl-6 col-md-6 col-sm-12 mb-5">
         {{ Form::label('job_title', __('messages.job.job_title').':', ['class' => 'form-label']) }}
         <span class="required"></span>
-        {{ Form::text('job_title', null, ['class' => 'form-control','required', 'placeholder' => __('messages.job.job_title')]) }}
+        {{ Form::text('job_subtititle', null, ['class' => 'form-control','required', 'placeholder' => __('messages.job.job_subtititle')]) }}
     </div>
     <div class="col-xl-6 col-md-6 col-sm-12 mb-5">
         {{ Form::label('job_type_id', __('messages.job.job_type').':', ['class' => 'form-label']) }}
