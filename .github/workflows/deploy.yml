@@ -18,44 +18,10 @@ jobs:
         with:
           ssh-private-key: ${{ secrets.EC2_SSH_KEY }}
 
-      - name: Deploy to EC2 via SSH
+      - name: Deploy to EC2
         run: |
-          ssh -o StrictHostKeyChecking=no ubuntu@52.87.172.215 "
-            set -xe
-            cd /var/www/jobs
-
-            echo '➡ Corrigindo permissões antes do reset'
-            sudo chown -R ubuntu:www-data storage bootstrap/cache || true
-            sudo chmod -R ug+rw storage bootstrap/cache || true
-
-            echo '➡ Limpando alterações locais'
-            git stash --include-untracked || true
-            git reset --hard origin/main
-            git clean -fd || true
-
-            echo '📦 Instalando dependências PHP'
-            composer install --no-interaction --prefer-dist --optimize-autoloader
-
-            echo '📦 Instalando dependências NPM'
-            rm -rf node_modules public/mix-manifest.json
-            npm ci
-
-            echo '⚙️ Buildando assets'
-            npm run production
-
-            echo '🧹 Limpando caches do Laravel'
-            php artisan cache:clear
-            php artisan config:clear
-            php artisan route:clear
-            php artisan view:clear
-
-            echo '🔐 Ajustando permissões finais'
-            chmod -R ug+rw storage bootstrap/cache
-            chown -R www-data:www-data .
-
-            echo '♻️ Reiniciando serviços'
-            sudo systemctl restart php8.1-fpm || true
+          ssh -o StrictHostKeyChecking=no ubuntu@3.87.127.78 "
+            cd /var/www/jobs && \
+            git pull origin main && \
             sudo systemctl restart nginx
-
-            echo '✅ Deploy finalizado com sucesso!'
-          "
+          " 
