@@ -20,18 +20,18 @@ jobs:
 
       - name: Deploy to EC2 and build
         run: |
-          ssh -o StrictHostKeyChecking=no ubuntu@54.87.104.253 "
-            cd /var/www/jobs && \
-            git pull origin main && \
-            sudo chown -R ubuntu:ubuntu /var/www/jobs && \
-            rm -rf node_modules package-lock.json && \
-            npm install && \
-            npm run prod && \
-            composer install --no-interaction --prefer-dist --optimize-autoloader && \
-            php artisan migrate --force && \
-            php artisan config:cache && \
-            php artisan route:cache && \
-            php artisan view:cache && \
-            sudo systemctl restart php8.2-fpm && \
+          ssh -o StrictHostKeyChecking=no ubuntu@54.87.104.253 << 'EOF'
+            cd /var/www/jobs
+            git pull origin main
+            sudo chown -R ubuntu:ubuntu /var/www/jobs
+            rm -rf node_modules package-lock.json
+            npm install
+            npm run prod
+            composer install --no-interaction --prefer-dist --optimize-autoloader
+            php artisan migrate --force
+            php artisan config:cache
+            php artisan route:cache
+            php artisan view:cache
+            sudo systemctl restart php8.2-fpm
             sudo systemctl restart nginx
-          "
+          EOF
