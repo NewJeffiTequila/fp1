@@ -24,6 +24,7 @@ jobs:
             cd /var/www/jobs
 
             echo "📦 Atualizando código..."
+            git config --global --add safe.directory /var/www/jobs
             git pull origin main
 
             echo "🧼 Limpando dependências antigas..."
