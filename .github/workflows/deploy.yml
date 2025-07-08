@@ -23,38 +23,41 @@ jobs:
           ssh -o StrictHostKeyChecking=no ubuntu@52.87.172.215 << 'EOF'
             set -e
 
-            echo "📍 Diretório do projeto"
+            echo "📂 Entrando no projeto"
             cd /var/www/jobs
 
-            echo "🔍 Commit atual no servidor:"
-            git rev-parse HEAD
+            echo "🔍 Status atual do repositório:"
+            git status
 
-            echo "⬇️ Buscando e aplicando mudanças do repositório"
+            echo "🔄 Atualizando do origin/main"
             git fetch origin
+
+            echo "🧹 Limpando modificações locais (stash + reset)"
+            git stash --include-untracked || true
             git reset --hard origin/main
-            git log -1 --pretty=format:"%h - %an (%s)"
+            git clean -fd || true
 
-            echo "🧹 Limpando caches do Laravel"
-            php artisan cache:clear
-            php artisan config:clear
-            php artisan route:clear
-            php artisan view:clear
-
-            echo "📦 Instalando dependências PHP"
+            echo "📦 Instalando dependências PHP (composer)"
             composer install --no-interaction --prefer-dist --optimize-autoloader
 
             echo "📦 Instalando dependências NPM"
             rm -rf node_modules public/mix-manifest.json
             npm ci
 
-            echo "⚙️ Recompilando todos os assets"
+            echo "⚙️ Buildando assets com Mix"
             npm run production
+
+            echo "🧹 Limpando caches Laravel"
+            php artisan cache:clear
+            php artisan config:clear
+            php artisan route:clear
+            php artisan view:clear
 
             echo "🔐 Ajustando permissões"
             chmod -R ug+rw storage bootstrap/cache
             chown -R www-data:www-data .
 
-            echo "🔁 Reiniciando serviços"
+            echo "♻️ Reiniciando serviços"
             sudo systemctl restart php8.1-fpm || true
             sudo systemctl restart nginx
 
