@@ -20,7 +20,7 @@ jobs:
 
       - name: Deploy to EC2
         run: |
-          ssh -o StrictHostKeyChecking=no ubuntu@3.87.127.78 "
+          ssh -o StrictHostKeyChecking=no ubuntu@54.87.104.253 "
             cd /var/www/jobs && \
             git pull origin main && \
             sudo systemctl restart nginx
