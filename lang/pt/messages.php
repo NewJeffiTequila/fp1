@@ -940,7 +940,7 @@ return [
         'transactions' => 'Transações',
         'employer_details_field' => 'O campo Detalhes da Empresa é obrigatório.',
         'enter_employer_details' => 'Digite os dados da empresa',
-        'enter_description' => 'Digite a descrição',
+        'enter_description' => 'Digite a descrição Teste2727',
         'enter_industry_details' => 'Inserir detalhes do setor...',
         'enter_ownership_details' => 'Digite os detalhes da propriedade...',
         'valid_facebook_url' => 'Digite um URL válido do Facebook',
