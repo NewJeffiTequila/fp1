@@ -26,29 +26,29 @@ jobs:
             echo "📦 Atualizando código..."
             git pull origin main
 
-            echo "🔐 Corrigindo permissões..."
+            echo "🔐 Corrigindo permissões do projeto..."
             sudo chown -R ubuntu:ubuntu /var/www/jobs
 
             echo "🧼 Limpando build antigo..."
             rm -rf node_modules package-lock.json
 
-            echo "📦 Instalando dependências do NPM..."
+            echo "📦 Instalando dependências NPM..."
             npm install
 
-            echo "🚀 Gerando build com Laravel Mix..."
+            echo "🚀 Rodando build Laravel Mix..."
             npm run prod
 
-            echo "🎼 Instalando dependências do PHP..."
+            echo "🎼 Instalando dependências PHP..."
             composer install --no-interaction --prefer-dist --optimize-autoloader
 
-            echo "🔐 Corrigindo permissões do Laravel..."
-            sudo chown -R ubuntu:ubuntu storage bootstrap/cache
-            sudo chmod -R 775 storage bootstrap/cache
+            echo "🔐 Ajustando permissões para o Laravel (usuário www-data)..."
+            sudo chown -R www-data:www-data storage bootstrap/cache storage/logs storage/framework/sessions
+            sudo chmod -R 775 storage bootstrap/cache storage/logs storage/framework/sessions
 
             echo "🛠️ Rodando migrations..."
             php artisan migrate --force
 
-            echo "🧠 Cacheando configs..."
+            echo "🧠 Cacheando configurações..."
             php artisan config:cache
             php artisan route:cache
             php artisan view:cache
@@ -57,5 +57,5 @@ jobs:
             sudo systemctl restart php8.2-fpm
             sudo systemctl restart nginx
 
-            echo "✅ Deploy finalizado com sucesso."
+            echo "✅ Deploy finalizado com sucesso!"
           EOF
