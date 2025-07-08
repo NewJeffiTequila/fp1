@@ -121,7 +121,7 @@ return [
     'key_responsibilities_required' => 'O campo de responsabilidades-chave é obrigatório',
     'please_enter_salary_range_to_greater_than_salary_range_from' => 'Por favor, insira a faixa salarial "até" maior que a faixa salarial "de".',
     'select_job_skill' => 'Selecionar habilidade de emprego',
-    'select_job_tag' => 'Selecionar tag de emprego',
+    'select_job_tag' => 'Selecionar tag Teste',
     'job' => 'Emprego',
     'select_job' => 'Selecionar emprego',
     'no_jobs_available' => 'Não há empregos disponíveis',
