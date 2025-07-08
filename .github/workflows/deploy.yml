@@ -26,29 +26,32 @@ jobs:
             echo "📦 Atualizando código..."
             git pull origin main
 
-            echo "🔐 Corrigindo permissões do projeto..."
-            sudo chown -R ubuntu:ubuntu /var/www/jobs
-
-            echo "🧼 Limpando build antigo..."
+            echo "🧼 Limpando dependências antigas..."
             rm -rf node_modules package-lock.json
-
-            echo "📦 Instalando dependências NPM..."
             npm install
 
-            echo "🚀 Rodando build Laravel Mix..."
+            echo "🚀 Buildando assets com Laravel Mix..."
             npm run prod
 
             echo "🎼 Instalando dependências PHP..."
             composer install --no-interaction --prefer-dist --optimize-autoloader
 
-            echo "🔐 Ajustando permissões para o Laravel (usuário www-data)..."
-            sudo chown -R www-data:www-data storage bootstrap/cache storage/logs storage/framework/sessions
-            sudo chmod -R 775 storage bootstrap/cache storage/logs storage/framework/sessions
+            echo "🔐 Corrigindo permissões do projeto..."
+            sudo chown -R www-data:www-data /var/www/jobs
+            sudo find /var/www/jobs -type d -exec chmod 775 {} \;
+            sudo find /var/www/jobs -type f -exec chmod 664 {} \;
+            sudo chmod -R 775 storage bootstrap/cache
 
-            echo "🛠️ Rodando migrations..."
+            echo "🛠️ Executando migrations..."
             php artisan migrate --force
 
-            echo "🧠 Cacheando configurações..."
+            echo "🧠 Limpando caches antigos..."
+            php artisan config:clear
+            php artisan cache:clear || true
+            php artisan view:clear
+            php artisan route:clear
+
+            echo "🧠 Gerando caches..."
             php artisan config:cache
             php artisan route:cache
             php artisan view:cache
