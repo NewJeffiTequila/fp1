@@ -20,34 +20,29 @@ jobs:
 
       - name: Deploy to EC2
         run: |
-          ssh -o StrictHostKeyChecking=no ubuntu@52.87.172.215 << 'EOF'
-            set -e
+          ssh -o StrictHostKeyChecking=no ubuntu@52.87.172.215 'bash -s' << 'EOF'
+            set -xe
 
-            echo "📂 Entrando no projeto"
+            echo "📂 Acessando o projeto"
             cd /var/www/jobs
 
-            echo "🔍 Status atual do repositório:"
-            git status
-
-            echo "🔄 Atualizando do origin/main"
+            echo "🔄 Atualizando repositório"
             git fetch origin
-
-            echo "🧹 Limpando modificações locais (stash + reset)"
             git stash --include-untracked || true
             git reset --hard origin/main
             git clean -fd || true
 
-            echo "📦 Instalando dependências PHP (composer)"
+            echo "📦 Instalando dependências PHP"
             composer install --no-interaction --prefer-dist --optimize-autoloader
 
-            echo "📦 Instalando dependências NPM"
+            echo "📦 Instalando dependências JS"
             rm -rf node_modules public/mix-manifest.json
             npm ci
 
-            echo "⚙️ Buildando assets com Mix"
+            echo "⚙️ Compilando assets"
             npm run production
 
-            echo "🧹 Limpando caches Laravel"
+            echo "🧹 Limpando caches do Laravel"
             php artisan cache:clear
             php artisan config:clear
             php artisan route:clear
@@ -61,5 +56,5 @@ jobs:
             sudo systemctl restart php8.1-fpm || true
             sudo systemctl restart nginx
 
-            echo "✅ Deploy finalizado com sucesso!"
+            echo "✅ Deploy concluído"
           EOF
