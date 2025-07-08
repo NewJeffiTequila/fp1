@@ -23,6 +23,8 @@ jobs:
           ssh -o StrictHostKeyChecking=no ubuntu@54.87.104.253 "
             cd /var/www/jobs && \
             git pull origin main && \
+            sudo chown -R ubuntu:ubuntu /var/www/jobs && \
+            rm -rf node_modules package-lock.json && \
             npm install && \
             npm run prod && \
             composer install --no-interaction --prefer-dist --optimize-autoloader && \
