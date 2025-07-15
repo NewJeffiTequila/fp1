@@ -26,6 +26,10 @@ return [
     'salary_currencies' => 'Moedas salariais',
     'jobs' => 'Vagas',
     'expired_jobs' => 'Vagas expiradas',
+    //modificado aqui essas duas linhas abaixo
+    'motivo_solicitacao' => 'Motivo da Solicitação',
+    'select_motivo' => 'Selecione o Motivo',
+    //
     'candidates' => 'Candidatos',
     'profile' => 'Perfil',
     'resume' => 'Currículos',
@@ -746,7 +750,9 @@ return [
         'new_job' => 'Nova Emprego',
         'edit_job' => 'Editar Emprego',
         'job_details' => 'Emprego Detalhes',
-        'job_title' => 'Emprego Título',
+        // 'job_title' => 'Emprego Título',
+        'job_title' => 'Dê um título  a sua vaga',
+        'job_subtitle' => 'Ex: Analista administrativo, Gerente comercial, Assistente de TI',
         'is_freelance' => 'É Freelance',
         'hide_salary' => 'ocultar Salário',
         'is_featured' => 'É Destaque',
@@ -800,6 +806,7 @@ return [
         'subscriber' => 'Assinante',
         'remove_favourite_jobs' => 'Remover emprego favorito',
         'please_enter_salary_range_to_greater_than_salary_range_from' => 'Por favor, insira a Faixa Salarial para um valor maior que a Faixa Salarial de.',
+        'motivo_solicitacao' => 'Motivo da Solicitação',
     ],
     'candidate' => [
         'new_admin' => 'Novo administrador',
@@ -1569,4 +1576,6 @@ return [
         'delete' => 'Remover candidatura',
         'delete_tooltip' => 'Remove a candidatura deste candidato',
     ],
+
+    
 ];
