@@ -3,7 +3,7 @@
 return [
     'admin' => 'Administrador',
     'status_change' => 'Status alterado com sucesso.',
-    'enter_description' => 'Digite a descrição Teste007',
+    'enter_description' => 'Digite a descrição',
     'blog_category' => 'Categoria do Blog',
     'description_required' => 'O campo de descrição é obrigatório.',
     'delete' => 'Excluir',
