@@ -7,11 +7,13 @@
         "watch-poll": "mix watch -- --watch-options-poll=1000",
         "hot": "mix watch --hot",
         "prod": "npm run production",
-        "production": "mix --production"
+        "production": "mix --production",
+        "translate": "php artisan lang:js && npx cross-env NODE_OPTIONS=--openssl-legacy-provider npm run dev"
     },
     "devDependencies": {
         "axios": "^0.25",
         "bootstrap": "^4.0.0",
+        "cross-env": "^7.0.3",
         "jquery": "^3.2",
         "laravel-mix": "^6.0.12",
         "lodash": "^4.17.13",
