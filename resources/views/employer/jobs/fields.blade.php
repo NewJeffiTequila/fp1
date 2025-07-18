@@ -1,30 +1,92 @@
 <div class="row">
+
     <div class="col-xl-6 col-md-6 col-sm-12 mb-5">
+    {{ Form::label('reason_for_request', __('messages.job.reason_for_request') . ':', ['class' => 'form-label']) }}
+    <span class="required"></span>
+    {{ Form::select('reason_for_request', [
+        'Novo Projeto' => 'Novo Projeto',
+        'Manutenção' => 'Manutenção',
+        'Suporte' => 'Suporte',
+        'Outros' => 'Outros'
+    ], null, [
+        'id' => 'reason_for_request',
+        'class' => 'form-select',
+        'placeholder' => 'Selecione o motivo',
+        'data-control' => 'select2',
+        'required'
+    ]) }}
+</div>
+
+    <!-- <div class="col-xl-6 col-md-6 col-sm-12 mb-5">
         {{ Form::label('job_title', __('messages.job.job_title').':', ['class' => 'form-label']) }}
         <span class="required"></span>
         {{ Form::text('job_title', null, ['class' => 'form-control','required', 'placeholder' => __('messages.job.job_title')]) }}
+    </div> -->
+
+    <div class="col-xl-6 col-md-6 col-sm-12 mb-5">
+        {{ Form::label('job_title', __('messages.job.job_title').':', ['class' => 'form-label']) }}
+        <span class="required"></span>
+        {{ Form::text('job_title', null, ['class' => 'form-control','required', 'placeholder' => __('messages.job.job_subtitle')]) }}
     </div>
+
     <div class="col-xl-6 col-md-6 col-sm-12 mb-5">
         {{ Form::label('job_type_id', __('messages.job.job_type').':', ['class' => 'form-label']) }}
         <span class="required"></span>
         {{ Form::select('job_type_id', $data['jobType'],null, ['id'=>'jobTypeId','class' => 'form-select','placeholder' => __('messages.company.select_job_type'),'data-control'=>'select2','required']) }}
     </div>
-    <div class="col-xl-6 col-md-6 col-sm-12 mb-5">
-        {{ Form::label('job_category_id', __('messages.job_category.job_category').':', ['class' => 'form-label']) }}
+
+    <!-- <div class="col-xl-6 col-md-6 col-sm-12 mb-5">
+        {{ Form::label('position', __('messages.job.position').':', ['class' => 'form-label']) }}
         <span class="required"></span>
-        {{ Form::select('job_category_id', $data['jobCategory'],null, ['id'=>'jobCategoryId','class' => 'form-select','placeholder' => __('messages.company.select_job_category'),'data-control'=>'select2','required']) }}
-    </div>
+        {{ Form::text('position',  null, ['id'=>'positionId','class' => 'form-control','placeholder' => __('messages.company.select_position'),'required', 'min' => 0, 'max' => 255, 'placeholder' => __('messages.job.position'), 'onkeyup' => 'if (/\D/g.test(this.value)) this.value = this.value.replace(/\D/g,"")']) }}
+    </div> -->
+
     <div class="col-xl-6 col-md-6 col-sm-12 mb-5">
-        {{ Form::label('skill_id', __('messages.job.job_skill').':', ['class' => 'form-label']) }}
+        {{ Form::label('position', __('messages.job.position').':', ['class' => 'form-label']) }}
         <span class="required"></span>
-        {{Form::select('jobsSkill[]',$data['jobSkill'], null, ['class' => 'form-select','id'=>'SkillId','multiple'=>true,'data-control'=>'select2','required'])}}
+        {{ Form::text('position',  null, ['id'=>'positionId','class' => 'form-control','placeholder' => __('messages.company.select_position'),'required', 'min' => 0, 'max' => 255, 'placeholder' => __('messages.job.position_subtitle'), 'onkeyup' => 'if (/\D/g.test(this.value)) this.value = this.value.replace(/\D/g,"")']) }}
     </div>
+
+    
+    
+    
     <div class="col-xl-12 col-md-12 col-sm-12 mb-5">
         {{ Form::label('description', __('messages.job.description').':', ['class' => 'form-label']) }}
         <span class="required"></span>
         <div id="details"></div>
         {{ Form::hidden('description', null, ['id' => 'job_desc']) }}
     </div>
+
+    
+
+    <!-- <div class="col-xl-6 col-md-6 col-sm-12 mb-5">
+        {{ Form::label('career_level_id', __('messages.job.career_level').':', ['class' => 'form-label']) }}
+        {{ Form::select('career_level_id', $data['careerLevels'],null, ['id'=>'careerLevelsId','class' => 'form-select','data-control'=>'select2','placeholder' => __('messages.company.select_career_level')]) }}
+    </div> -->
+
+    <div class="col-xl-6 col-md-6 col-sm-12 mb-5">
+        {{ Form::label('career_level_id', __('messages.job.career_level').':', ['class' => 'form-label']) }}
+        {{ Form::select('career_level_id', $data['careerLevels'],null, ['id'=>'careerLevelsId','class' => 'form-select','data-control'=>'select2','placeholder' => __('messages.company.select_career_level')]) }}
+    </div>
+
+    <div class="col-xl-6 col-md-6 col-sm-12 mb-5">
+    {{ Form::label('pcd_status', __('messages.job.pcd_status') . ':', ['class' => 'form-label']) }}
+    <span class="required"></span>
+    {{ Form::select('pcd_status', [
+        'nao_elegivel' => 'Vaga não elegível para PCD',
+        'apta' => 'Vaga apta à pessoas com deficiência',
+        'exclusiva' => 'Vaga exclusiva para PCD'
+    ], null, [
+        'id' => 'pcd_status',
+        'class' => 'form-select',
+        'placeholder' => 'Selecione a elegibilidade PCD',
+        'data-control' => 'select2',
+        'required'
+    ]) }}
+</div>
+
+    
+
         <div class="col-xl-12 col-md-6 col-sm-12 mb-5">
         {{ Form::label('key_responsibilities', __('messages.job.key_responsibilities') . ':', ['class' => 'form-label ']) }}<span
             class="required"></span>
@@ -83,10 +145,23 @@
         <span class="required"></span>
         {{ Form::select('city_id', [], null, ['id'=>'cityId','class' => 'form-select','placeholder' => __('messages.company.select_city'),'data-control'=>'select2','required']) }}
     </div>
+
+    <!-- Movido -->
+
     <div class="col-xl-6 col-md-6 col-sm-12 mb-5">
-        {{ Form::label('career_level_id', __('messages.job.career_level').':', ['class' => 'form-label']) }}
-        {{ Form::select('career_level_id', $data['careerLevels'],null, ['id'=>'careerLevelsId','class' => 'form-select','data-control'=>'select2','placeholder' => __('messages.company.select_career_level')]) }}
+        {{ Form::label('job_category_id', __('messages.job_category.job_category').':', ['class' => 'form-label']) }}
+        <span class="required"></span>
+        {{ Form::select('job_category_id', $data['jobCategory'],null, ['id'=>'jobCategoryId','class' => 'form-select','placeholder' => __('messages.company.select_job_category'),'data-control'=>'select2','required']) }}
     </div>
+
+    <div class="col-xl-6 col-md-6 col-sm-12 mb-5">
+        {{ Form::label('skill_id', __('messages.job.job_skill').':', ['class' => 'form-label']) }}
+        <span class="required"></span>
+        {{Form::select('jobsSkill[]',$data['jobSkill'], null, ['class' => 'form-select','id'=>'SkillId','multiple'=>true,'data-control'=>'select2','required'])}}
+    </div>
+
+    <!-- Movido -->
+    
     <div class="col-xl-6 col-md-6 col-sm-12 mb-5">
         {{ Form::label('job_shift_id', __('messages.job.job_shift').':', ['class' => 'form-label']) }}
         {{ Form::select('job_shift_id', $data['jobShift'], null, ['id'=>'jobShiftId','class' => 'form-select','data-control'=>'select2','placeholder' => __('messages.company.select_job_shift')]) }}
@@ -104,11 +179,7 @@
         <span class="required"></span>
         {{ Form::select('functional_area_id', $data['functionalArea'], null, ['id'=>'functionalAreaId','class' => 'form-select','placeholder' => __('messages.company.select_functional_area'),'data-control'=>'select2','required']) }}
     </div>
-    <div class="col-xl-6 col-md-6 col-sm-12 mb-5">
-        {{ Form::label('position', __('messages.job.position').':', ['class' => 'form-label']) }}
-        <span class="required"></span>
-        {{ Form::text('position',  null, ['id'=>'positionId','class' => 'form-control','placeholder' => __('messages.company.select_position'),'required', 'min' => 0, 'max' => 255, 'placeholder' => __('messages.job.position'), 'onkeyup' => 'if (/\D/g.test(this.value)) this.value = this.value.replace(/\D/g,"")']) }}
-    </div>
+    
     <div class="col-xl-6 col-md-6 col-sm-12 mb-5">
         {{ Form::label('experience', __('messages.job_experience.job_experience').':', ['class' => 'form-label']) }}
         <span class="required"></span>
