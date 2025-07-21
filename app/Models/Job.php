@@ -237,8 +237,10 @@ class Job extends Model
         'salary_to' => 'required|min:0|max:999999999',
         'job_expiry_date' => 'required',
         'reason_for_request' => 'required|string|in:Novo Projeto,Manutenção,Suporte,Outros',
-        'pcd_status' => 'nullable|in:nao_elegivel,apta,exclusiva'
+        'pcd_status' => 'nullable|in:nao_elegivel,apta,exclusiva',
+        'contract_type' => 'required|string|in:clt, pj, estagio, temporario, freelancer, aprendiz'
 
+    
     ];
 
     protected $table = 'jobs';
@@ -274,7 +276,8 @@ class Job extends Model
         'key_responsibilities',
         'reject_reason',
         'reason_for_request',
-        'pcd_status'
+        'pcd_status',
+        'contract_type'
     ];
 
     /**
@@ -310,7 +313,8 @@ class Job extends Model
         'is_created_by_admin' => 'integer',
         'last_change' => 'integer',
         'reason_for_request' => 'string',
-        'pcd_status' => 'string'
+        'pcd_status' => 'string',
+        'contract_type' => 'string'
     ];
 
     protected $appends = ['country_name', 'state_name', 'city_name'];

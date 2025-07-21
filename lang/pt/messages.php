@@ -809,7 +809,15 @@ return [
         'remove_favourite_jobs' => 'Remover emprego favorito',
         'please_enter_salary_range_to_greater_than_salary_range_from' => 'Por favor, insira a Faixa Salarial para um valor maior que a Faixa Salarial de.',
         'reason_for_request' => 'Motivo da Solicitação',
-        'pcd_status' => 'Elegível para pessoas com deficiência'
+        'pcd_status' => 'Elegível para pessoas com deficiência',
+        'contract_type' => 'Modalidade de Contratação',
+        'select_hiring_modality' => 'Selecione a modalidade',
+        'clt' => 'CLT',
+        'pj' => 'Pessoa Jurídica (PJ)',
+        'estagio' => 'Estágio',
+        'temporario' => 'Temporário',
+        'freelancer' => 'Freelancer',
+        'aprendiz' => 'Aprendiz',
     ],
     'candidate' => [
         'new_admin' => 'Novo administrador',

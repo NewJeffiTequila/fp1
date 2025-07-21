@@ -2,7 +2,7 @@
 
     <div class="col-xl-6 col-md-6 col-sm-12 mb-5">
     {{ Form::label('reason_for_request', __('messages.job.reason_for_request') . ':', ['class' => 'form-label']) }}
-    <span class="required"></span>
+        <span class="required"></span>
     {{ Form::select('reason_for_request', [
         'Novo Projeto' => 'Novo Projeto',
         'Manutenção' => 'Manutenção',
@@ -15,7 +15,7 @@
         'data-control' => 'select2',
         'required'
     ]) }}
-</div>
+    </div>
 
     <!-- <div class="col-xl-6 col-md-6 col-sm-12 mb-5">
         {{ Form::label('job_title', __('messages.job.job_title').':', ['class' => 'form-label']) }}
@@ -93,10 +93,12 @@
         <div id="response"></div>
         {{ Form::hidden('key_responsibilities', null, ['id' => 'key_responsibilities']) }}
     </div>
+
     <div class="col-xl-6 col-md-6 col-sm-12 mb-5">
         {{ Form::label('no_preference', __('messages.candidate.gender').':', ['class' => 'form-label']) }}
         {{ Form::select('no_preference', $data['preference'], null, ['id'=>'preferenceId','class' => 'form-select','data-control'=>'select2','placeholder' => __('messages.company.select_gender')]) }}
     </div>
+
     <div class="col-xl-6 col-md-6 col-sm-12 mb-5">
         {{ Form::label('job_expiry_date', __('messages.job.job_expiry_date').':', ['class' => 'form-label']) }}
         <span class="required"></span>
@@ -119,6 +121,26 @@
         {{ Form::text('salary_to', null, ['class' => 'form-control salary', 'id' => 'toSalary', 'required', 'placeholder' =>__('messages.job.salary_to')]) }}
         <span id="salaryToErrorMsg" class="text-danger"></span>
     </div>
+
+    <div class="col-xl-6 col-md-6 col-sm-12 mb-5">
+    {{ Form::label('contract_type', __('messages.job.contract_type') . ':', ['class' => 'form-label']) }}
+    <span class="required"></span>
+    {{ Form::select('contract_type', [
+        'clt' => __('messages.job.clt'),
+        'pj' => __('messages.job.pj'),
+        'estagio' => __('messages.job.estagio'),
+        'temporario' => __('messages.job.temporario'),
+        'freelancer' => __('messages.job.freelancer'),
+        'aprendiz' => __('messages.job.aprendiz'),
+    ], null, [
+        'id' => 'contract_type',
+        'class' => 'form-select',
+        'placeholder' => __('messages.job.select_hiring_modality'),
+        'data-control' => 'select2',
+        'required'
+    ]) }}
+    </div>
+
     <div class="col-xl-6 col-md-6 col-sm-12 mb-5">
         {{ Form::label('currency_id', __('messages.job.currency').':', ['class' => 'form-label']) }}
         <span class="required"></span>
