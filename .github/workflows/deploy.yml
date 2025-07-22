@@ -35,14 +35,14 @@ jobs:
           path: node_modules
           key: node-${{ hashFiles('package-lock.json') }}
 
-      # 5. Instalar PHP (mesma versão do servidor)
+      # 5. Instalar PHP localmente no runner
       - name: Instalar PHP
         uses: shivammathur/setup-php@v2
         with:
           php-version: '8.2'
           extensions: mbstring, intl, pdo_mysql
 
-      # 6. Instalar dependências PHP localmente (para gerar traduções e buildar assets)
+      # 6. Instalar dependências PHP para gerar traduções e buildar assets
       - name: Instalar Composer deps
         run: composer install --no-interaction --prefer-dist --optimize-autoloader
 
@@ -78,9 +78,23 @@ jobs:
       - name: Instalar extensões PHP necessárias na EC2
         run: |
           ssh -o StrictHostKeyChecking=no ubuntu@54.87.104.253 << 'EOF'
+            echo "📦 Instalando extensões PHP necessárias..."
             sudo apt update
-            sudo apt install -y php8.2-gd php8.2-mysql php8.2-xml php8.2-mbstring unzip
-            sudo systemctl restart php8.2-fpm
+            # Instala extensões essenciais para Laravel
+            sudo apt install -y php-cli php8.2-cli php8.2-mysql php8.2-gd php8.2-xml php8.2-mbstring unzip
+
+            echo "🔍 Verificando se pdo_mysql está habilitado..."
+            php -m | grep -E "mysql|pdo" || echo "⚠️ Ainda não aparece, tentando habilitar..."
+
+            # Se não aparecer, força habilitação
+            if ! php -m | grep -q pdo_mysql; then
+              sudo phpenmod pdo_mysql || true
+              sudo phpenmod mysqli || true
+              sudo systemctl restart php8.2-fpm
+            fi
+
+            echo "📂 Arquivos de configuração do PHP CLI:"
+            php --ini
           EOF
 
       # 14. Garantir permissões na EC2 antes do rsync (evita code 23)
@@ -111,7 +125,19 @@ jobs:
             composer install --no-interaction --prefer-dist --optimize-autoloader
 
             echo "🛠 Testando conexão MySQL..."
-            php -r "new PDO(getenv('DB_CONNECTION') . ':host=' . getenv('DB_HOST') . ';dbname=' . getenv('DB_DATABASE'), getenv('DB_USERNAME'), getenv('DB_PASSWORD')); echo '✅ Conexão OK\n';"
+            php -r "
+              try {
+                new PDO(
+                  'mysql:host=' . getenv('DB_HOST') . ';dbname=' . getenv('DB_DATABASE'),
+                  getenv('DB_USERNAME'),
+                  getenv('DB_PASSWORD')
+                );
+                echo '✅ Conexão OK\n';
+              } catch (Exception \$e) {
+                echo '❌ Falha na conexão MySQL: ' . \$e->getMessage() . \"\n\";
+                exit(1);
+              }
+            "
 
             echo "🛠 Executando migrations..."
             php artisan migrate --force || (echo '❌ Falha nas migrations' && exit 1)
