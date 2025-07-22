@@ -142,6 +142,23 @@
     </div>
 
     <div class="col-xl-6 col-md-6 col-sm-12 mb-5">
+    {{ Form::label('shift', __('messages.job.shift') . ':', ['class' => 'form-label']) }}
+    <span class="nullable"></span>
+    {{ Form::select('shift', [
+        'diurno' => __('messages.job.diurno'),
+        'noturno' => __('messages.job.noturno'),
+        'madrugada' => __('messages.job.madrugada'),
+    ], null, [
+        'id' => 'shift',
+        'class' => 'form-select',
+        'placeholder' => __('messages.job.select_shift'),
+        'data-control' => 'select2',
+        'required'
+    ]) }}
+    </div>
+
+
+    <div class="col-xl-6 col-md-6 col-sm-12 mb-5">
         {{ Form::label('currency_id', __('messages.job.currency').':', ['class' => 'form-label']) }}
         <span class="required"></span>
         {{ Form::select('currency_id', $data['currencies'], null,

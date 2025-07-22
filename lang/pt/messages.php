@@ -818,6 +818,11 @@ return [
         'temporario' => 'Temporário',
         'freelancer' => 'Freelancer',
         'aprendiz' => 'Aprendiz',
+        'shift' => 'Turno',
+        'select_shift' => 'Selecione o turno',
+        'diurno' => 'Diurno',
+        'noturno' => 'Noturno',
+        'madrugada' => 'Madrugada'
     ],
     'candidate' => [
         'new_admin' => 'Novo administrador',
