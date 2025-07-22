@@ -13,14 +13,18 @@ jobs:
       - name: Checkout código
         uses: actions/checkout@v3
 
-      # Cache do Composer para acelerar
+      - name: Set Node.js 16.x (compatível com Laravel Mix)
+        uses: actions/setup-node@v4
+        with:
+          node-version: '16'
+          cache: 'npm'
+
       - name: Cache Composer
         uses: actions/cache@v3
         with:
           path: vendor
           key: composer-${{ hashFiles('composer.lock') }}
 
-      # Cache do Node
       - name: Cache Node modules
         uses: actions/cache@v3
         with:
@@ -39,23 +43,18 @@ jobs:
       - name: Instalar Node deps
         run: npm ci
 
-      - name: Gerar traduções antes do build
+      - name: Gerar traduções
         run: php artisan lang:js
 
-      - name: Compilar assets para produção
+      - name: Buildar assets para produção
         run: npm run prod
 
-      # Opcional: rodar testes antes do deploy
-      - name: Executar testes Laravel (opcional)
-        run: php artisan test || true
-
-      # Copiar SSH key para acesso
+      # Copiar chave SSH para acesso
       - name: Copiar chave SSH
         uses: webfactory/ssh-agent@v0.8.0
         with:
           ssh-private-key: ${{ secrets.EC2_SSH_KEY }}
 
-      # Sincronizar arquivos (rsync é mais rápido e só envia o que mudou)
       - name: Enviar build para EC2
         run: |
           rsync -avz --delete \
@@ -64,38 +63,28 @@ jobs:
             --exclude="tests" \
             ./ ubuntu@54.87.104.253:/var/www/jobs
 
-      # Rodar os comandos finais direto na EC2
       - name: Finalizar deploy na EC2
         run: |
           ssh -o StrictHostKeyChecking=no ubuntu@54.87.104.253 << 'EOF'
             cd /var/www/jobs
 
-            echo "🎼 Atualizando dependências PHP..."
             composer install --no-interaction --prefer-dist --optimize-autoloader
-
-            echo "🛠 Executando migrations..."
             php artisan migrate --force
 
-            echo "🧠 Limpando caches antigos..."
             php artisan config:clear
             php artisan cache:clear || true
             php artisan view:clear
             php artisan route:clear
 
-            echo "🧠 Gerando caches..."
             php artisan config:cache
             php artisan route:cache
             php artisan view:cache
 
-            echo "🔐 Corrigindo permissões..."
             sudo chown -R www-data:www-data /var/www/jobs
             sudo find /var/www/jobs -type d -exec chmod 775 {} \;
             sudo find /var/www/jobs -type f -exec chmod 664 {} \;
             sudo chmod -R 775 storage bootstrap/cache
 
-            echo "♻️ Reiniciando serviços..."
             sudo systemctl restart php8.2-fpm
             sudo systemctl restart nginx
-
-            echo "✅ Deploy finalizado com sucesso!"
           EOF
