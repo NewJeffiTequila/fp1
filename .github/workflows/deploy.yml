@@ -14,8 +14,8 @@ jobs:
       - name: Checkout código
         uses: actions/checkout@v3
 
-      # 2. Configura Node.js compatível com Laravel Mix antigo
-      - name: Set Node.js 16.x (compatível com Laravel Mix)
+      # 2. Fixar Node.js 16 (compatível com Laravel Mix 6)
+      - name: Set Node.js 16.x
         uses: actions/setup-node@v4
         with:
           node-version: '16'
@@ -35,59 +35,56 @@ jobs:
           path: node_modules
           key: node-${{ hashFiles('package-lock.json') }}
 
-      # 5. Instala PHP (versão usada no servidor)
+      # 5. Instalar PHP (mesma versão do servidor)
       - name: Instalar PHP
         uses: shivammathur/setup-php@v2
         with:
           php-version: '8.2'
           extensions: mbstring, intl, pdo_mysql
 
-      # 6. Instala dependências PHP
+      # 6. Instalar dependências PHP localmente (apenas para rodar build)
       - name: Instalar Composer deps
         run: composer install --no-interaction --prefer-dist --optimize-autoloader
 
-      # 7. Instala dependências Node
+      # 7. Instalar dependências Node
       - name: Instalar Node deps
         run: npm ci
 
-      # 8. Atualiza Browserslist para evitar warnings
+      # 8. Atualizar Browserslist (evita warning no build)
       - name: Atualizar Browserslist
         run: npx browserslist@latest --update-db
 
-      # 9. Gera traduções antes do build
+      # 9. Gerar traduções antes do build
       - name: Gerar traduções
         run: php artisan lang:js
 
-      # 10. Compila assets para produção
+      # 10. Compilar assets para produção
       - name: Buildar assets para produção
         run: npm run prod
 
-      # (Opcional) Executar testes antes de deploy
-      # - name: Executar testes Laravel
-      #   run: php artisan test || true
-
-      # 11. Configura chave SSH para acessar EC2
-      - name: Copiar chave SSH
+      # 11. Configurar SSH para acessar EC2
+      - name: Configurar chave SSH
         uses: webfactory/ssh-agent@v0.8.0
         with:
           ssh-private-key: ${{ secrets.EC2_SSH_KEY }}
 
-      # 12. Adiciona fingerprint da EC2 ao known_hosts (evita Host key verification failed)
+      # 12. Adicionar fingerprint da EC2 ao known_hosts (evita erro de verificação)
       - name: Adicionar fingerprint da EC2 ao known_hosts
         run: |
           mkdir -p ~/.ssh
           ssh-keyscan -H 54.87.104.253 >> ~/.ssh/known_hosts
 
-      # 13. Sincroniza arquivos com rsync (envia só alterações)
+      # 13. Sincronizar apenas o código (sem vendor/node_modules)
       - name: Enviar build para EC2
         run: |
           rsync -avz --delete \
             --exclude=".git" \
             --exclude="node_modules" \
+            --exclude="vendor" \
             --exclude="tests" \
             ./ ubuntu@54.87.104.253:/var/www/jobs
 
-      # 14. Executa comandos finais na EC2
+      # 14. Executar comandos de finalização direto na EC2
       - name: Finalizar deploy na EC2
         run: |
           ssh -o StrictHostKeyChecking=no ubuntu@54.87.104.253 << 'EOF'
