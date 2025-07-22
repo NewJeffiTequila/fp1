@@ -35,14 +35,14 @@ jobs:
           path: node_modules
           key: node-${{ hashFiles('package-lock.json') }}
 
-      # 5. Instalar PHP localmente no runner
+      # 5. Instalar PHP localmente no runner (para build do Laravel)
       - name: Instalar PHP
         uses: shivammathur/setup-php@v2
         with:
           php-version: '8.2'
           extensions: mbstring, intl, pdo_mysql
 
-      # 6. Instalar dependências PHP para gerar traduções e buildar assets
+      # 6. Instalar dependências PHP para build
       - name: Instalar Composer deps
         run: composer install --no-interaction --prefer-dist --optimize-autoloader
 
@@ -50,7 +50,7 @@ jobs:
       - name: Instalar Node deps
         run: npm ci
 
-      # 8. Atualizar Browserslist (evita warnings de compatibilidade)
+      # 8. Atualizar Browserslist (evita warnings)
       - name: Atualizar Browserslist
         run: npx browserslist@latest --update-db
 
@@ -68,40 +68,31 @@ jobs:
         with:
           ssh-private-key: ${{ secrets.EC2_SSH_KEY }}
 
-      # 12. Adicionar fingerprint da EC2 ao known_hosts (evita erro de verificação)
+      # 12. Adicionar fingerprint da EC2 ao known_hosts (evita prompt)
       - name: Adicionar fingerprint da EC2 ao known_hosts
         run: |
           mkdir -p ~/.ssh
           ssh-keyscan -H 54.87.104.253 >> ~/.ssh/known_hosts
 
-      # 13. Garantir que a EC2 tenha pdo_mysql habilitado no PHP CLI
+      # 13. Detectar versão PHP CLI e garantir pdo_mysql habilitado na EC2
       - name: Corrigir PHP CLI e habilitar pdo_mysql dinamicamente
         run: |
-          ssh -o StrictHostKeyChecking=no ubuntu@54.87.104.253 << 'EOF'
-            echo "📌 Detectando versão do PHP CLI..."
-            PHP_VERSION=\$(php -r "echo PHP_MAJOR_VERSION.'.'.PHP_MINOR_VERSION;")
-            echo "Versão detectada: \$PHP_VERSION"
-
-            echo "📦 Instalando extensões para PHP \$PHP_VERSION..."
-            sudo apt update
-            sudo apt install -y php\$PHP_VERSION-mysql php\$PHP_VERSION-gd php\$PHP_VERSION-xml php\$PHP_VERSION-mbstring unzip
-
-            echo "✅ Habilitando pdo_mysql para PHP CLI..."
-            sudo phpenmod -v \$PHP_VERSION pdo_mysql || true
-            sudo phpenmod -v \$PHP_VERSION mysqli || true
-
-            echo "🔍 Verificando módulos PHP CLI:"
-            php -v
-            php -m | grep -E "mysql|pdo"
-          EOF
-
+          ssh -o StrictHostKeyChecking=no ubuntu@54.87.104.253 \
+            "PHP_VERSION=\$(php -r 'echo PHP_MAJOR_VERSION.\".\".PHP_MINOR_VERSION;'); \
+            echo '📌 Versão PHP CLI: '\$PHP_VERSION; \
+            sudo apt update && \
+            sudo apt install -y php\$PHP_VERSION-mysql php\$PHP_VERSION-gd php\$PHP_VERSION-xml php\$PHP_VERSION-mbstring unzip && \
+            sudo phpenmod -v \$PHP_VERSION pdo_mysql || true && \
+            sudo phpenmod -v \$PHP_VERSION mysqli || true && \
+            echo '🔍 Módulos carregados:' && php -m | grep -E 'mysql|pdo'"
 
       # 14. Garantir permissões na EC2 antes do rsync (evita code 23)
       - name: Garantir permissões na EC2 antes do rsync
         run: |
-          ssh -o StrictHostKeyChecking=no ubuntu@54.87.104.253 "sudo chown -R ubuntu:ubuntu /var/www/jobs"
+          ssh -o StrictHostKeyChecking=no ubuntu@54.87.104.253 \
+            "sudo mkdir -p /var/www/jobs && sudo chown -R ubuntu:ubuntu /var/www/jobs"
 
-      # 15. Sincronizar apenas o código-fonte (sem vendor/node_modules)
+      # 15. Enviar código para EC2 (sem vendor/node_modules)
       - name: Enviar build para EC2
         run: |
           rsync -avz --no-perms --no-owner --no-group \
@@ -117,50 +108,24 @@ jobs:
       # 16. Finalizar deploy na EC2
       - name: Finalizar deploy na EC2
         run: |
-          ssh -o StrictHostKeyChecking=no ubuntu@54.87.104.253 << 'EOF'
-            cd /var/www/jobs
-
-            echo "🎼 Atualizando dependências PHP..."
-            composer install --no-interaction --prefer-dist --optimize-autoloader
-
-            echo "🛠 Testando conexão MySQL..."
-            php -r "
-              try {
-                new PDO(
-                  'mysql:host=' . getenv('DB_HOST') . ';dbname=' . getenv('DB_DATABASE'),
-                  getenv('DB_USERNAME'),
-                  getenv('DB_PASSWORD')
-                );
-                echo '✅ Conexão OK\n';
-              } catch (Exception \$e) {
-                echo '❌ Falha na conexão MySQL: ' . \$e->getMessage() . \"\n\";
-                exit(1);
-              }
-            "
-
-            echo "🛠 Executando migrations..."
-            php artisan migrate --force || (echo '❌ Falha nas migrations' && exit 1)
-
-            echo "🧠 Limpando caches antigos..."
-            php artisan config:clear
-            php artisan cache:clear || true
-            php artisan view:clear
-            php artisan route:clear
-
-            echo "🧠 Gerando caches..."
-            php artisan config:cache
-            php artisan route:cache
-            php artisan view:cache
-
-            echo "🔐 Restaurando permissões corretas..."
-            sudo chown -R www-data:www-data /var/www/jobs
-            sudo find /var/www/jobs -type d -exec chmod 775 {} \;
-            sudo find /var/www/jobs -type f -exec chmod 664 {} \;
-            sudo chmod -R 775 storage bootstrap/cache
-
-            echo "♻️ Reiniciando serviços..."
-            sudo systemctl restart php8.2-fpm
-            sudo systemctl restart nginx
-
-            echo "✅ Deploy finalizado com sucesso!"
-          EOF
+          ssh -o StrictHostKeyChecking=no ubuntu@54.87.104.253 \
+            "cd /var/www/jobs && \
+            echo '🎼 Atualizando dependências PHP...' && \
+            composer install --no-interaction --prefer-dist --optimize-autoloader && \
+            echo '🛠 Testando conexão MySQL...' && \
+            php -r \"try { new PDO('mysql:host='.\$_ENV['DB_HOST'].';dbname='.\$_ENV['DB_DATABASE'], \$_ENV['DB_USERNAME'], \$_ENV['DB_PASSWORD']); echo '✅ Conexão OK\n'; } catch (Exception \$e) { echo '❌ Falha: '.\$e->getMessage().'\n'; exit(1); }\" && \
+            echo '🛠 Executando migrations...' && \
+            php artisan migrate --force || (echo '❌ Falha nas migrations' && exit 1) && \
+            echo '🧠 Limpando caches antigos...' && \
+            php artisan config:clear && php artisan cache:clear && php artisan view:clear && php artisan route:clear && \
+            echo '🧠 Gerando caches...' && \
+            php artisan config:cache && php artisan route:cache && php artisan view:cache && \
+            echo '🔐 Restaurando permissões corretas...' && \
+            sudo chown -R www-data:www-data /var/www/jobs && \
+            sudo find /var/www/jobs -type d -exec chmod 775 {} \; && \
+            sudo find /var/www/jobs -type f -exec chmod 664 {} \; && \
+            sudo chmod -R 775 storage bootstrap/cache && \
+            echo '♻️ Reiniciando serviços...' && \
+            (sudo systemctl restart php8.4-fpm || true) && \
+            sudo systemctl restart nginx && \
+            echo '✅ Deploy finalizado com sucesso!'"
