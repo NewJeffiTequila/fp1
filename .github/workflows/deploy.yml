@@ -10,70 +10,58 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      # 1. Checkout do código
       - name: Checkout código
         uses: actions/checkout@v3
 
-      # 2. Fixar Node.js 16 (compatível com Laravel Mix 6)
       - name: Set Node.js 16.x
         uses: actions/setup-node@v4
         with:
           node-version: '16'
           cache: 'npm'
 
-      # 3. Cache do Composer para acelerar builds
       - name: Cache Composer
         uses: actions/cache@v3
         with:
           path: vendor
           key: composer-${{ hashFiles('composer.lock') }}
 
-      # 4. Cache do Node modules para acelerar builds
       - name: Cache Node modules
         uses: actions/cache@v3
         with:
           path: node_modules
           key: node-${{ hashFiles('package-lock.json') }}
 
-      # 5. Instalar PHP no runner (para build do Laravel)
-      - name: Instalar PHP
+      - name: Instalar PHP no runner
         uses: shivammathur/setup-php@v2
         with:
           php-version: '8.2'
           extensions: mbstring, intl, pdo_mysql, zip
 
-      # 6. Instalar dependências PHP para build
       - name: Instalar Composer deps
         run: composer install --no-interaction --prefer-dist --optimize-autoloader
 
-      # 7. Instalar dependências Node
+      - name: Instalar dependências Node
         run: npm ci
 
-      # 8. Atualizar Browserslist
       - name: Atualizar Browserslist
         run: npx browserslist@latest --update-db
 
-      # 9. Gerar traduções
       - name: Gerar traduções
         run: php artisan lang:js
 
-      # 10. Compilar assets para produção
       - name: Buildar assets para produção
         run: npm run prod
 
-      # 11. Configurar chave SSH
       - name: Configurar chave SSH
         uses: webfactory/ssh-agent@v0.8.0
         with:
           ssh-private-key: ${{ secrets.EC2_SSH_KEY }}
 
-      # 12. Adicionar fingerprint da EC2
       - name: Adicionar fingerprint da EC2
         run: |
           mkdir -p ~/.ssh
           ssh-keyscan -H 54.87.104.253 >> ~/.ssh/known_hosts
 
-      # 13. Corrigir PHP CLI e habilitar módulos Laravel dinamicamente
       - name: Corrigir PHP CLI e habilitar módulos Laravel dinamicamente
         run: |
           ssh -o StrictHostKeyChecking=no ubuntu@54.87.104.253 \
@@ -91,13 +79,11 @@ jobs:
             sudo phpenmod -v \$PHP_VERSION zip || true && \
             echo '🔍 Módulos carregados agora:' && php -m | grep -E 'mysql|pdo|zip|mbstring|xml'"
 
-      # 14. Garantir permissões na EC2 antes do rsync (evita code 23)
       - name: Garantir permissões na EC2 antes do rsync
         run: |
           ssh -o StrictHostKeyChecking=no ubuntu@54.87.104.253 \
             "sudo mkdir -p /var/www/jobs && sudo chown -R ubuntu:ubuntu /var/www/jobs"
 
-      # 15. Enviar código para EC2 (sem vendor/node_modules)
       - name: Enviar build para EC2
         run: |
           rsync -avz --no-perms --no-owner --no-group \
@@ -110,7 +96,6 @@ jobs:
             --exclude="tests" \
             ./ ubuntu@54.87.104.253:/var/www/jobs
 
-      # 16. Finalizar deploy na EC2
       - name: Finalizar deploy na EC2
         run: |
           ssh -o StrictHostKeyChecking=no ubuntu@54.87.104.253 \
@@ -134,4 +119,3 @@ jobs:
             (sudo systemctl restart php8.4-fpm || true) && \
             sudo systemctl restart nginx && \
             echo '✅ Deploy finalizado com sucesso!'"
-  
