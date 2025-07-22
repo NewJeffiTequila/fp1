@@ -74,28 +74,27 @@ jobs:
           mkdir -p ~/.ssh
           ssh-keyscan -H 54.87.104.253 >> ~/.ssh/known_hosts
 
-      # 13. Garantir que a EC2 tenha as extensões PHP necessárias antes do deploy
-      - name: Instalar extensões PHP necessárias na EC2
+      # 13. Garantir que a EC2 tenha pdo_mysql habilitado no PHP CLI
+      - name: Corrigir PHP CLI e habilitar pdo_mysql dinamicamente
         run: |
           ssh -o StrictHostKeyChecking=no ubuntu@54.87.104.253 << 'EOF'
-            echo "📦 Instalando extensões PHP necessárias..."
+            echo "📌 Detectando versão do PHP CLI..."
+            PHP_VERSION=\$(php -r "echo PHP_MAJOR_VERSION.'.'.PHP_MINOR_VERSION;")
+            echo "Versão detectada: \$PHP_VERSION"
+
+            echo "📦 Instalando extensões para PHP \$PHP_VERSION..."
             sudo apt update
-            # Instala extensões essenciais para Laravel
-            sudo apt install -y php-cli php8.2-cli php8.2-mysql php8.2-gd php8.2-xml php8.2-mbstring unzip
+            sudo apt install -y php\$PHP_VERSION-mysql php\$PHP_VERSION-gd php\$PHP_VERSION-xml php\$PHP_VERSION-mbstring unzip
 
-            echo "🔍 Verificando se pdo_mysql está habilitado..."
-            php -m | grep -E "mysql|pdo" || echo "⚠️ Ainda não aparece, tentando habilitar..."
+            echo "✅ Habilitando pdo_mysql para PHP CLI..."
+            sudo phpenmod -v \$PHP_VERSION pdo_mysql || true
+            sudo phpenmod -v \$PHP_VERSION mysqli || true
 
-            # Se não aparecer, força habilitação
-            if ! php -m | grep -q pdo_mysql; then
-              sudo phpenmod pdo_mysql || true
-              sudo phpenmod mysqli || true
-              sudo systemctl restart php8.2-fpm
-            fi
-
-            echo "📂 Arquivos de configuração do PHP CLI:"
-            php --ini
+            echo "🔍 Verificando módulos PHP CLI:"
+            php -v
+            php -m | grep -E "mysql|pdo"
           EOF
+
 
       # 14. Garantir permissões na EC2 antes do rsync (evita code 23)
       - name: Garantir permissões na EC2 antes do rsync
