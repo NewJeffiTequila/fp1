@@ -74,12 +74,21 @@ jobs:
           mkdir -p ~/.ssh
           ssh-keyscan -H 54.87.104.253 >> ~/.ssh/known_hosts
 
-      # 13. Garantir permissões na EC2 antes do rsync (evita code 23)
+      # 13. Garantir que a EC2 tenha as extensões PHP necessárias antes do deploy
+      - name: Instalar extensões PHP necessárias na EC2
+        run: |
+          ssh -o StrictHostKeyChecking=no ubuntu@54.87.104.253 << 'EOF'
+            sudo apt update
+            sudo apt install -y php8.2-gd php8.2-mysql php8.2-xml php8.2-mbstring unzip
+            sudo systemctl restart php8.2-fpm
+          EOF
+
+      # 14. Garantir permissões na EC2 antes do rsync (evita code 23)
       - name: Garantir permissões na EC2 antes do rsync
         run: |
           ssh -o StrictHostKeyChecking=no ubuntu@54.87.104.253 "sudo chown -R ubuntu:ubuntu /var/www/jobs"
 
-      # 14. Sincronizar apenas o código-fonte (sem vendor/node_modules)
+      # 15. Sincronizar apenas o código-fonte (sem vendor/node_modules)
       - name: Enviar build para EC2
         run: |
           rsync -avz --no-perms --no-owner --no-group \
@@ -92,7 +101,7 @@ jobs:
             --exclude="tests" \
             ./ ubuntu@54.87.104.253:/var/www/jobs
 
-      # 15. Finalizar deploy na EC2
+      # 16. Finalizar deploy na EC2
       - name: Finalizar deploy na EC2
         run: |
           ssh -o StrictHostKeyChecking=no ubuntu@54.87.104.253 << 'EOF'
@@ -101,8 +110,11 @@ jobs:
             echo "🎼 Atualizando dependências PHP..."
             composer install --no-interaction --prefer-dist --optimize-autoloader
 
+            echo "🛠 Testando conexão MySQL..."
+            php -r "new PDO(getenv('DB_CONNECTION') . ':host=' . getenv('DB_HOST') . ';dbname=' . getenv('DB_DATABASE'), getenv('DB_USERNAME'), getenv('DB_PASSWORD')); echo '✅ Conexão OK\n';"
+
             echo "🛠 Executando migrations..."
-            php artisan migrate --force
+            php artisan migrate --force || (echo '❌ Falha nas migrations' && exit 1)
 
             echo "🧠 Limpando caches antigos..."
             php artisan config:clear
