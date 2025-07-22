@@ -239,7 +239,7 @@ class Job extends Model
         'job_expiry_date' => 'required',
         'reason_for_request' => 'required|string|in:Novo Projeto,Manutenção,Suporte,Outros',
         'pcd_status' => 'nullable|in:nao_elegivel,apta,exclusiva',
-        'contract_type' => 'required|string|in:clt, pj, estagio, temporario, freelancer, aprendiz',
+        'contract_type' => 'required|string|in:clt,pj,estagio,temporario,freelancer,aprendiz',
         'shift' => 'nullable|string|in:diurno,noturno,madrugada',
 
     
