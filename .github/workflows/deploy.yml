@@ -50,7 +50,7 @@ jobs:
       - name: Instalar Node deps
         run: npm ci
 
-      # 8. Atualizar Browserslist (evita warning no build)
+      # 8. Atualizar Browserslist (evita warnings de compatibilidade)
       - name: Atualizar Browserslist
         run: npx browserslist@latest --update-db
 
@@ -74,10 +74,16 @@ jobs:
           mkdir -p ~/.ssh
           ssh-keyscan -H 54.87.104.253 >> ~/.ssh/known_hosts
 
-      # 13. Sincronizar apenas o código-fonte (sem vendor/node_modules) evitando erro de permissões
+      # 13. Garantir permissões na EC2 antes do rsync (evita code 23)
+      - name: Garantir permissões na EC2 antes do rsync
+        run: |
+          ssh -o StrictHostKeyChecking=no ubuntu@54.87.104.253 "sudo chown -R ubuntu:ubuntu /var/www/jobs"
+
+      # 14. Sincronizar apenas o código-fonte (sem vendor/node_modules)
       - name: Enviar build para EC2
         run: |
           rsync -avz --no-perms --no-owner --no-group \
+            --omit-dir-times --mkpath --safe-links \
             --chmod=Du=rwx,Dg=rwx,Do=rx,Fu=rw,Fg=rw,Fo=r \
             --delete \
             --exclude=".git" \
@@ -86,7 +92,7 @@ jobs:
             --exclude="tests" \
             ./ ubuntu@54.87.104.253:/var/www/jobs
 
-      # 14. Executar comandos de finalização direto na EC2
+      # 15. Finalizar deploy na EC2
       - name: Finalizar deploy na EC2
         run: |
           ssh -o StrictHostKeyChecking=no ubuntu@54.87.104.253 << 'EOF'
@@ -109,7 +115,7 @@ jobs:
             php artisan route:cache
             php artisan view:cache
 
-            echo "🔐 Corrigindo permissões..."
+            echo "🔐 Restaurando permissões corretas..."
             sudo chown -R www-data:www-data /var/www/jobs
             sudo find /var/www/jobs -type d -exec chmod 775 {} \;
             sudo find /var/www/jobs -type f -exec chmod 664 {} \;
