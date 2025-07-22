@@ -40,7 +40,7 @@ jobs:
         uses: shivammathur/setup-php@v2
         with:
           php-version: '8.2'
-          extensions: mbstring, intl, pdo_mysql
+          extensions: mbstring, intl, pdo_mysql, zip
 
       # 6. Instalar dependências PHP para build
       - name: Instalar Composer deps
@@ -74,17 +74,24 @@ jobs:
           mkdir -p ~/.ssh
           ssh-keyscan -H 54.87.104.253 >> ~/.ssh/known_hosts
 
-      # 13. Detectar versão PHP CLI e garantir pdo_mysql habilitado na EC2
-      - name: Corrigir PHP CLI e habilitar pdo_mysql dinamicamente
+      # 13. Detectar versão PHP CLI e garantir TODOS os módulos necessários
+      - name: Corrigir PHP CLI e habilitar módulos Laravel dinamicamente
         run: |
           ssh -o StrictHostKeyChecking=no ubuntu@54.87.104.253 \
             "PHP_VERSION=\$(php -r 'echo PHP_MAJOR_VERSION.\".\".PHP_MINOR_VERSION;'); \
             echo '📌 Versão PHP CLI: '\$PHP_VERSION; \
             sudo apt update && \
-            sudo apt install -y php\$PHP_VERSION-mysql php\$PHP_VERSION-gd php\$PHP_VERSION-xml php\$PHP_VERSION-mbstring unzip && \
+            sudo apt install -y \
+              php\$PHP_VERSION-mysql \
+              php\$PHP_VERSION-zip \
+              php\$PHP_VERSION-gd \
+              php\$PHP_VERSION-xml \
+              php\$PHP_VERSION-mbstring \
+              unzip && \
             sudo phpenmod -v \$PHP_VERSION pdo_mysql || true && \
             sudo phpenmod -v \$PHP_VERSION mysqli || true && \
-            echo '🔍 Módulos carregados:' && php -m | grep -E 'mysql|pdo'"
+            sudo phpenmod -v \$PHP_VERSION zip || true && \
+            echo '🔍 Módulos carregados agora:' && php -m | grep -E 'mysql|pdo|zip|mbstring|xml'"
 
       # 14. Garantir permissões na EC2 antes do rsync (evita code 23)
       - name: Garantir permissões na EC2 antes do rsync
