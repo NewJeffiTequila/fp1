@@ -1,14 +1,14 @@
 {
   "private": true,
   "scripts": {
-    "dev": "cross-env NODE_OPTIONS=--openssl-legacy-provider npm run development",
+    "dev": "npm run development",
     "development": "mix",
     "watch": "mix watch",
     "watch-poll": "mix watch -- --watch-options-poll=1000",
     "hot": "mix watch --hot",
-    "prod": "cross-env NODE_OPTIONS=--openssl-legacy-provider npm run production",
+    "prod": "npm run production",
     "production": "mix --production",
-    "translate": "php artisan lang:js && cross-env NODE_OPTIONS=--openssl-legacy-provider npm run dev"
+    "translate": "php artisan lang:js && npm run dev"
   },
   "devDependencies": {
     "axios": "^0.25",
