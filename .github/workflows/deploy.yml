@@ -10,51 +10,75 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      # 1. Checkout do código
       - name: Checkout código
         uses: actions/checkout@v3
 
+      # 2. Configura Node.js compatível com Laravel Mix antigo
       - name: Set Node.js 16.x (compatível com Laravel Mix)
         uses: actions/setup-node@v4
         with:
           node-version: '16'
           cache: 'npm'
 
+      # 3. Cache do Composer para acelerar builds
       - name: Cache Composer
         uses: actions/cache@v3
         with:
           path: vendor
           key: composer-${{ hashFiles('composer.lock') }}
 
+      # 4. Cache do Node modules para acelerar builds
       - name: Cache Node modules
         uses: actions/cache@v3
         with:
           path: node_modules
           key: node-${{ hashFiles('package-lock.json') }}
 
+      # 5. Instala PHP (versão usada no servidor)
       - name: Instalar PHP
         uses: shivammathur/setup-php@v2
         with:
           php-version: '8.2'
           extensions: mbstring, intl, pdo_mysql
 
+      # 6. Instala dependências PHP
       - name: Instalar Composer deps
         run: composer install --no-interaction --prefer-dist --optimize-autoloader
 
+      # 7. Instala dependências Node
       - name: Instalar Node deps
         run: npm ci
 
+      # 8. Atualiza Browserslist para evitar warnings
+      - name: Atualizar Browserslist
+        run: npx browserslist@latest --update-db
+
+      # 9. Gera traduções antes do build
       - name: Gerar traduções
         run: php artisan lang:js
 
+      # 10. Compila assets para produção
       - name: Buildar assets para produção
         run: npm run prod
 
-      # Copiar chave SSH para acesso
+      # (Opcional) Executar testes antes de deploy
+      # - name: Executar testes Laravel
+      #   run: php artisan test || true
+
+      # 11. Configura chave SSH para acessar EC2
       - name: Copiar chave SSH
         uses: webfactory/ssh-agent@v0.8.0
         with:
           ssh-private-key: ${{ secrets.EC2_SSH_KEY }}
 
+      # 12. Adiciona fingerprint da EC2 ao known_hosts (evita Host key verification failed)
+      - name: Adicionar fingerprint da EC2 ao known_hosts
+        run: |
+          mkdir -p ~/.ssh
+          ssh-keyscan -H 54.87.104.253 >> ~/.ssh/known_hosts
+
+      # 13. Sincroniza arquivos com rsync (envia só alterações)
       - name: Enviar build para EC2
         run: |
           rsync -avz --delete \
@@ -63,28 +87,38 @@ jobs:
             --exclude="tests" \
             ./ ubuntu@54.87.104.253:/var/www/jobs
 
+      # 14. Executa comandos finais na EC2
       - name: Finalizar deploy na EC2
         run: |
           ssh -o StrictHostKeyChecking=no ubuntu@54.87.104.253 << 'EOF'
             cd /var/www/jobs
 
+            echo "🎼 Atualizando dependências PHP..."
             composer install --no-interaction --prefer-dist --optimize-autoloader
+
+            echo "🛠 Executando migrations..."
             php artisan migrate --force
 
+            echo "🧠 Limpando caches antigos..."
             php artisan config:clear
             php artisan cache:clear || true
             php artisan view:clear
             php artisan route:clear
 
+            echo "🧠 Gerando caches..."
             php artisan config:cache
             php artisan route:cache
             php artisan view:cache
 
+            echo "🔐 Corrigindo permissões..."
             sudo chown -R www-data:www-data /var/www/jobs
             sudo find /var/www/jobs -type d -exec chmod 775 {} \;
             sudo find /var/www/jobs -type f -exec chmod 664 {} \;
             sudo chmod -R 775 storage bootstrap/cache
 
+            echo "♻️ Reiniciando serviços..."
             sudo systemctl restart php8.2-fpm
             sudo systemctl restart nginx
+
+            echo "✅ Deploy finalizado com sucesso!"
           EOF
