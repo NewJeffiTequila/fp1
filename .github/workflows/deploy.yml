@@ -42,7 +42,7 @@ jobs:
           php-version: '8.2'
           extensions: mbstring, intl, pdo_mysql
 
-      # 6. Instalar dependências PHP localmente (apenas para rodar build)
+      # 6. Instalar dependências PHP localmente (para gerar traduções e buildar assets)
       - name: Instalar Composer deps
         run: composer install --no-interaction --prefer-dist --optimize-autoloader
 
@@ -74,10 +74,12 @@ jobs:
           mkdir -p ~/.ssh
           ssh-keyscan -H 54.87.104.253 >> ~/.ssh/known_hosts
 
-      # 13. Sincronizar apenas o código (sem vendor/node_modules)
+      # 13. Sincronizar apenas o código-fonte (sem vendor/node_modules) evitando erro de permissões
       - name: Enviar build para EC2
         run: |
-          rsync -avz --delete \
+          rsync -avz --no-perms --no-owner --no-group \
+            --chmod=Du=rwx,Dg=rwx,Do=rx,Fu=rw,Fg=rw,Fo=r \
+            --delete \
             --exclude=".git" \
             --exclude="node_modules" \
             --exclude="vendor" \
