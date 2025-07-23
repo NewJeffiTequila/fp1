@@ -822,7 +822,15 @@ return [
         'select_shift' => 'Selecione o turno',
         'diurno' => 'Diurno',
         'noturno' => 'Noturno',
-        'madrugada' => 'Madrugada'
+        'madrugada' => 'Madrugada', 
+        'area_of_activity' => 'Área de Atuação',
+        'select_area_of_activity' => 'Selecione a área de atuação',
+        'administration' => 'Administração',
+        'legal' => 'Jurídico',
+        'health' => 'Saúde',
+        'technology' => 'Tecnologia',
+        'engineering' => 'Engenharia',
+        'education' => 'Educação',
     ],
     'candidate' => [
         'new_admin' => 'Novo administrador',

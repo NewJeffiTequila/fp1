@@ -157,6 +157,26 @@
     ]) }}
     </div>
 
+    <div class="col-xl-6 col-md-6 col-sm-12 mb-5">
+    {{ Form::label('area_of_activity', __('messages.job.area_of_activity') . ':', ['class' => 'form-label']) }}
+    <span class="nullable"></span>
+    {{ Form::select('area_of_activity', [
+        'administration' => __('messages.job.administration'),
+        'legal' => __('messages.job.legal'),
+        'health' => __('messages.job.health'),
+        'technology' => __('messages.job.technology'),
+        'engineering' => __('messages.job.engineering'),
+        'education' => __('messages.job.education'),
+    ], null, [
+        'id' => 'area_of_activity',
+        'class' => 'form-select',
+        'placeholder' => __('messages.job.select_area_of_activity'),
+        'data-control' => 'select2',
+        'required'
+    ]) }}
+</div>
+
+
 
     <div class="col-xl-6 col-md-6 col-sm-12 mb-5">
         {{ Form::label('currency_id', __('messages.job.currency').':', ['class' => 'form-label']) }}
