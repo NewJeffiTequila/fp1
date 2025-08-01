@@ -94,7 +94,13 @@ jobs:
             --exclude="node_modules" \
             --exclude="vendor" \
             --exclude="tests" \
+            --exclude=".env" \
             ./ ubuntu@54.87.104.253:/var/www/jobs
+
+      # (Opcional) Descomente para garantir o .env via secrets
+      # - name: Enviar arquivo .env via secret (opcional)
+      #   run: |
+      #     echo "${{ secrets.ENV_PROD_CONTENT }}" | ssh ubuntu@54.87.104.253 "cat > /var/www/jobs/.env"
 
       - name: Finalizar deploy na EC2
         run: |
@@ -111,11 +117,12 @@ jobs:
             echo '🧠 Gerando caches...' && \
             php artisan config:cache && php artisan route:cache && php artisan view:cache && \
             echo '🔐 Restaurando permissões corretas...' && \
+            sudo mkdir -p storage bootstrap/cache && \
             sudo chown -R www-data:www-data /var/www/jobs && \
             sudo find /var/www/jobs -type d -exec chmod 775 {} \; && \
             sudo find /var/www/jobs -type f -exec chmod 664 {} \; && \
             sudo chmod -R 775 storage bootstrap/cache && \
             echo '♻️ Reiniciando serviços...' && \
-            (sudo systemctl restart php8.4-fpm || true) && \
+            (sudo systemctl restart php8.2-fpm || true) && \
             sudo systemctl restart nginx && \
             echo '✅ Deploy finalizado com sucesso!'"
