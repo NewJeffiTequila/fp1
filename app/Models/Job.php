@@ -241,9 +241,16 @@ class Job extends Model
         'pcd_status' => 'nullable|in:nao_elegivel,apta,exclusiva',
         'contract_type' => 'required|string|in:clt,pj,estagio,temporario,freelancer,aprendiz',
         'shift' => 'nullable|string|in:diurno,noturno,madrugada',
-        'area_of_activit' => 'nullable|string|in:diurno,noturno,madrugada'
+        'area_of_activit' => 'nullable|string|in:diurno,noturno,madrugada',
+        'work_format' => 'nullable|string|in:in_personal,remote,hybrid',
 
-    
+        // 'addresses.0.zip_code' => 'required|string|max:9',
+        // 'addresses.0.street' => 'required|string|max:255',
+        // 'addresses.0.number' => 'required|string|max:10',
+        // 'addresses.0.complement' => 'nullable|string|max:255',
+        // 'addresses.0.neighborhood' => 'required|string|max:255',
+        // 'addresses.0.city_name' => 'required|string|max:255',
+        // 'addresses.0.state_uf' => 'required|string|max:2',
     ];
 
     protected $table = 'jobs';
@@ -282,7 +289,8 @@ class Job extends Model
         'pcd_status',
         'contract_type',
         'shift',
-        'area_of_activit'
+        'area_of_activit',
+        'work_format'
     ];
 
     /**
@@ -321,7 +329,8 @@ class Job extends Model
         'pcd_status' => 'string',
         'contract_type' => 'string',
         'shift' => 'string',
-        'area_of_activit' => 'string'
+        'area_of_activit' => 'string',
+        'work_format'=> 'string'
     ];
 
     protected $appends = ['country_name', 'state_name', 'city_name'];

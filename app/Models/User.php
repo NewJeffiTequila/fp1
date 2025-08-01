@@ -16,6 +16,7 @@ use Laravel\Cashier\Billable;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
 use Spatie\Permission\Traits\HasRoles;
+use App\Models\Address;
 
 /**
  * App\Models\User
@@ -129,6 +130,8 @@ use Spatie\Permission\Traits\HasRoles;
  * @property-read bool $is_online_profile_availbal
  *
  * @method static \Illuminate\Database\Eloquent\Builder|User whereRegionCode($value)
+ * @property-read \Illuminate\Database\Eloquent\Collection|\App\Models\Address[] $addresses
+ * @property-read int|null $addresses_count
  */
 class User extends Authenticatable implements HasMedia
 {
@@ -217,6 +220,11 @@ class User extends Authenticatable implements HasMedia
     public function city(): BelongsTo
     {
         return $this->belongsTo(City::class, 'city_id');
+    }
+
+    public function addresses(): HasMany
+    {
+        return $this->hasMany(Address::class);
     }
 
     public function getCountryNameAttribute()

@@ -831,6 +831,12 @@ return [
         'technology' => 'Tecnologia',
         'engineering' => 'Engenharia',
         'education' => 'Educação',
+        'work_format' => 'Formato de Trabalho',
+        'in_personal' => 'Presencial',
+        'remote' => 'Remoto',
+        'hybrid' => 'Híbrido',
+        'select_work_format' => 'Selecione o formato de trabalho'
+ 
     ],
     'candidate' => [
         'new_admin' => 'Novo administrador',
@@ -1599,6 +1605,18 @@ return [
         'reject_tooltip' => 'Indica que o candidato foi rejeitado',
         'delete' => 'Remover candidatura',
         'delete_tooltip' => 'Remove a candidatura deste candidato',
+    ],
+
+    'address' => [
+        'information' => 'Informações de Endereço',
+        'zip_code' => 'CEP',
+        'street' => 'Logradouro',
+        'number' => 'Número',
+        'complement' => 'Complemento',
+        'neighborhood' => 'Bairro',
+        'city' => 'Cidade',
+        'state' => 'Estado (UF)',
+        'country' => 'País',
     ],
 
     
