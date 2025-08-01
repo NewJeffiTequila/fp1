@@ -25,6 +25,15 @@ class CreateJobRequest extends FormRequest
 
         $this->request->set('salary_from', $salaryFrom);
         $this->request->set('salary_to', $salaryTo);
+
+        $addresses = $this->input('addresses');
+
+        if (!empty($addresses[0]['zip_code'])) {
+            $addresses[0]['zip_code'] = preg_replace('/\D/', '', $addresses[0]['zip_code']);
+            $this->merge([
+            'addresses' => $addresses
+        ]);
+    }
     }
 
     /**
