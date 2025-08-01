@@ -83,11 +83,11 @@
         'data-control' => 'select2',
         'required'
     ]) }}
-</div>
+    </div>
 
     
 
-        <div class="col-xl-12 col-md-6 col-sm-12 mb-5">
+    <div class="col-xl-12 col-md-6 col-sm-12 mb-5">
         {{ Form::label('key_responsibilities', __('messages.job.key_responsibilities') . ':', ['class' => 'form-label ']) }}<span
             class="required"></span>
         <div id="response"></div>
@@ -108,7 +108,8 @@
             </div>
             <input type="text" name="job_expiry_date" id="availableAt" class="form-control expiryDatepicker  {{(getLoggedInUser()->theme_mode) ? 'bg-light' : 'bg-white'}}" autocomplete="off" value="{{isset($job->job_expiry_date) ? $job->job_expiry_date : null,}}" placeholder="{{__('messages.job.job_expiry_date')}}">
 {{--            {{ Form::text('job_expiry_date', isset($job->job_expiry_date) ? $job->job_expiry_date : null, ['class' => 'form-control expiryDatepicker', 'required', 'autocomplete' => 'off', 'placeholder' => __('messages.job.job_expiry_date')]) }}--}}
-        </div>
+    </div>
+
     </div>
     <div class="col-xl-6 col-md-6 col-sm-12 mb-5">
         {{ Form::label('salary_from', __('messages.job.salary_from').':', ['class' => 'form-label']) }}
@@ -174,11 +175,11 @@
         'data-control' => 'select2',
         'required'
     ]) }}
-</div>
+    </div>
 
 
 
-<div class="col-xl-6 col-md-6 col-sm-12 mb-5">
+    <div class="col-xl-6 col-md-6 col-sm-12 mb-5">
     {{ Form::label('work_format', __('messages.job.work_format') . ':', ['class' => 'form-label']) }}
     <span class="nullable"></span>
     {{ Form::select('work_format', [
@@ -192,9 +193,7 @@
         'data-control' => 'select2',
         'required'
     ]) }}
-</div>
-
-
+    </div>
 
 <div id="address-section" style="display: none;">
     <div class="row mt-5">
@@ -322,15 +321,6 @@
         }
     });
 </script>
-
-
-
-
-
-
-
-
-
 
     <div class="col-xl-6 col-md-6 col-sm-12 mb-5">
         {{ Form::label('currency_id', __('messages.job.currency').':', ['class' => 'form-label']) }}
