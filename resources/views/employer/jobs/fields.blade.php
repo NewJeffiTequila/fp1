@@ -2,7 +2,7 @@
 
     <div class="col-xl-6 col-md-6 col-sm-12 mb-5">
     {{ Form::label('reason_for_request', __('messages.job.reason_for_request') . ':', ['class' => 'form-label']) }}
-    <span class="required"></span>
+        <span class="required"></span>
     {{ Form::select('reason_for_request', [
         'Novo Projeto' => 'Novo Projeto',
         'Manutenção' => 'Manutenção',
@@ -15,7 +15,7 @@
         'data-control' => 'select2',
         'required'
     ]) }}
-</div>
+    </div>
 
     <!-- <div class="col-xl-6 col-md-6 col-sm-12 mb-5">
         {{ Form::label('job_title', __('messages.job.job_title').':', ['class' => 'form-label']) }}
@@ -83,20 +83,22 @@
         'data-control' => 'select2',
         'required'
     ]) }}
-</div>
+    </div>
 
     
 
-        <div class="col-xl-12 col-md-6 col-sm-12 mb-5">
+    <div class="col-xl-12 col-md-6 col-sm-12 mb-5">
         {{ Form::label('key_responsibilities', __('messages.job.key_responsibilities') . ':', ['class' => 'form-label ']) }}<span
             class="required"></span>
         <div id="response"></div>
         {{ Form::hidden('key_responsibilities', null, ['id' => 'key_responsibilities']) }}
     </div>
+
     <div class="col-xl-6 col-md-6 col-sm-12 mb-5">
         {{ Form::label('no_preference', __('messages.candidate.gender').':', ['class' => 'form-label']) }}
         {{ Form::select('no_preference', $data['preference'], null, ['id'=>'preferenceId','class' => 'form-select','data-control'=>'select2','placeholder' => __('messages.company.select_gender')]) }}
     </div>
+
     <div class="col-xl-6 col-md-6 col-sm-12 mb-5">
         {{ Form::label('job_expiry_date', __('messages.job.job_expiry_date').':', ['class' => 'form-label']) }}
         <span class="required"></span>
@@ -106,7 +108,8 @@
             </div>
             <input type="text" name="job_expiry_date" id="availableAt" class="form-control expiryDatepicker  {{(getLoggedInUser()->theme_mode) ? 'bg-light' : 'bg-white'}}" autocomplete="off" value="{{isset($job->job_expiry_date) ? $job->job_expiry_date : null,}}" placeholder="{{__('messages.job.job_expiry_date')}}">
 {{--            {{ Form::text('job_expiry_date', isset($job->job_expiry_date) ? $job->job_expiry_date : null, ['class' => 'form-control expiryDatepicker', 'required', 'autocomplete' => 'off', 'placeholder' => __('messages.job.job_expiry_date')]) }}--}}
-        </div>
+    </div>
+
     </div>
     <div class="col-xl-6 col-md-6 col-sm-12 mb-5">
         {{ Form::label('salary_from', __('messages.job.salary_from').':', ['class' => 'form-label']) }}
@@ -119,6 +122,206 @@
         {{ Form::text('salary_to', null, ['class' => 'form-control salary', 'id' => 'toSalary', 'required', 'placeholder' =>__('messages.job.salary_to')]) }}
         <span id="salaryToErrorMsg" class="text-danger"></span>
     </div>
+
+    <div class="col-xl-6 col-md-6 col-sm-12 mb-5">
+    {{ Form::label('contract_type', __('messages.job.contract_type') . ':', ['class' => 'form-label']) }}
+    <span class="required"></span>
+    {{ Form::select('contract_type', [
+        'clt' => __('messages.job.clt'),
+        'pj' => __('messages.job.pj'),
+        'estagio' => __('messages.job.estagio'),
+        'temporario' => __('messages.job.temporario'),
+        'freelancer' => __('messages.job.freelancer'),
+        'aprendiz' => __('messages.job.aprendiz'),
+    ], null, [
+        'id' => 'contract_type',
+        'class' => 'form-select',
+        'placeholder' => __('messages.job.select_hiring_modality'),
+        'data-control' => 'select2',
+        'required'
+    ]) }}
+    </div>
+
+    <div class="col-xl-6 col-md-6 col-sm-12 mb-5">
+    {{ Form::label('shift', __('messages.job.shift') . ':', ['class' => 'form-label']) }}
+    <span class="nullable"></span>
+    {{ Form::select('shift', [
+        'diurno' => __('messages.job.diurno'),
+        'noturno' => __('messages.job.noturno'),
+        'madrugada' => __('messages.job.madrugada'),
+    ], null, [
+        'id' => 'shift',
+        'class' => 'form-select',
+        'placeholder' => __('messages.job.select_shift'),
+        'data-control' => 'select2',
+        'required'
+    ]) }}
+    </div>
+
+    <div class="col-xl-6 col-md-6 col-sm-12 mb-5">
+    {{ Form::label('area_of_activity', __('messages.job.area_of_activity') . ':', ['class' => 'form-label']) }}
+    <span class="nullable"></span>
+    {{ Form::select('area_of_activity', [
+        'administration' => __('messages.job.administration'),
+        'legal' => __('messages.job.legal'),
+        'health' => __('messages.job.health'),
+        'technology' => __('messages.job.technology'),
+        'engineering' => __('messages.job.engineering'),
+        'education' => __('messages.job.education'),
+    ], null, [
+        'id' => 'area_of_activity',
+        'class' => 'form-select',
+        'placeholder' => __('messages.job.select_area_of_activity'),
+        'data-control' => 'select2',
+        'required'
+    ]) }}
+    </div>
+
+
+
+    <div class="col-xl-6 col-md-6 col-sm-12 mb-5">
+    {{ Form::label('work_format', __('messages.job.work_format') . ':', ['class' => 'form-label']) }}
+    <span class="nullable"></span>
+    {{ Form::select('work_format', [
+        'in_personal' => __('messages.job.in_personal'),
+        'remote' => __('messages.job.remote'),
+        'hybrid' => __('messages.job.hybrid'),
+    ], null, [
+        'id' => 'work_format',
+        'class' => 'form-select',
+        'placeholder' => __('messages.job.select_work_format'),
+        'data-control' => 'select2',
+        'required'
+    ]) }}
+    </div>
+
+<div id="address-section" style="display: none;">
+    <div class="row mt-5">
+        <div class="col-xl-6 col-md-6 col-sm-12 mb-5">
+            {{ Form::label('zip_code', __('messages.address.zip_code') . ':', ['class' => 'form-label']) }}
+            <span class="required"></span>
+            {{ Form::text('addresses[0][zip_code]', null, [
+                'id'=>'cepInputId',
+                'class' => 'form-control',
+                'placeholder' => __('messages.address.zip_code'),
+                'required',
+                'maxlength' => 9
+            ]) }}
+        </div>
+    
+        <div class="col-xl-6 col-md-6 col-sm-12 mb-5">
+            {{ Form::label('street', __('messages.address.street') . ':', ['class' => 'form-label']) }}
+            <span class="required"></span>
+            {{ Form::text('addresses[0][street]', null, [
+                'id'=>'addressStreetId',
+                'class' => 'form-control',
+                'placeholder' => __('messages.address.street') . ' (Rua, Avenida, etc.)',
+                'readonly' => 'readonly',
+                'required'
+            ]) }}
+        </div>
+    
+        <div class="col-xl-6 col-md-6 col-sm-12 mb-5">
+            {{ Form::label('number', __('messages.address.number') . ':', ['class' => 'form-label']) }}
+            <span class="required"></span>
+            {{ Form::text('addresses[0][number]', null, [
+                'id'=>'addressNumberId',
+                'class' => 'form-control',
+                'placeholder' => __('messages.address.number'),
+                'required'
+            ]) }}
+        </div>
+    
+        <div class="col-xl-6 col-md-6 col-sm-12 mb-5">
+            {{ Form::label('complement', __('messages.address.complement') . ':', ['class' => 'form-label']) }}
+            {{ Form::text('addresses[0][complement]', null, [
+                'id'=>'addressComplementId',
+                'class' => 'form-control',
+                'placeholder' => __('messages.address.complement')
+            ]) }}
+        </div>
+    
+        <div class="col-xl-6 col-md-6 col-sm-12 mb-5">
+            {{ Form::label('neighborhood', __('messages.address.neighborhood') . ':', ['class' => 'form-label']) }}
+            <span class="required"></span>
+            {{ Form::text('addresses[0][neighborhood]', null, [
+                'id'=>'addressNeighborhoodId',
+                'class' => 'form-control',
+                'placeholder' => __('messages.address.neighborhood'),
+                'readonly' => 'readonly',
+                'required'
+            ]) }}
+        </div>
+    
+        <div class="col-xl-6 col-md-6 col-sm-12 mb-5">
+            {{ Form::label('city_name', __('messages.address.city') . ':', ['class' => 'form-label']) }}
+            <span class="required"></span>
+            {{ Form::text('addresses[0][city_name]', null, [
+                'id'=>'addressCityId',
+                'class' => 'form-control',
+                'placeholder' => __('messages.address.city'),
+                'readonly' => 'readonly',
+                'required'
+            ]) }}
+        </div>
+    
+        <div class="col-xl-6 col-md-6 col-sm-12 mb-5">
+            {{ Form::label('state_uf', __('messages.address.state') . ':', ['class' => 'form-label']) }}
+            <span class="required"></span>
+            {{ Form::text('addresses[0][state_uf]', null, [
+                'id'=>'addressStateId',
+                'class' => 'form-control',
+                'placeholder' => __('messages.address.state'),
+                'readonly' => 'readonly',
+                'required',
+                'maxlength' => 2
+            ]) }}
+        </div>
+    
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const workplaceTypeSelect = document.getElementById('work_format');
+        const addressSection = document.getElementById('address-section');
+
+        const toggleAddressSection = () => {
+            const selectedValue = workplaceTypeSelect.value;
+            console.log('Valor selecionado:', selectedValue); // 👈 Pode remover depois de testar
+
+            if (selectedValue === 'in_personal' || selectedValue === 'hybrid') {
+                addressSection.style.display = 'block';
+
+                addressSection.querySelectorAll('input, select').forEach(field => {
+                    if (field.id !== 'addressComplementId') {
+                        field.setAttribute('required', 'required');
+                    }
+                });
+            } else {
+                addressSection.style.display = 'none';
+
+                addressSection.querySelectorAll('input, select').forEach(field => {
+                    field.removeAttribute('required');
+                });
+            }
+        };
+
+        if (workplaceTypeSelect) {
+            // Ativa o listener padrão
+            workplaceTypeSelect.addEventListener('change', toggleAddressSection);
+
+            // Também ativa o do Select2, se estiver em uso
+            if (typeof $ !== 'undefined' && typeof $.fn.select2 !== 'undefined') {
+                $(workplaceTypeSelect).on('select2:select', toggleAddressSection);
+            }
+
+            // Executa ao carregar a página
+            toggleAddressSection();
+        }
+    });
+</script>
+
     <div class="col-xl-6 col-md-6 col-sm-12 mb-5">
         {{ Form::label('currency_id', __('messages.job.currency').':', ['class' => 'form-label']) }}
         <span class="required"></span>
@@ -209,5 +412,7 @@
         <a href="{{ route('job.index') }}"
            class="btn btn-secondary me-2">{{__('messages.common.cancel')}}</a>
     </div>
+
+    
 
 </div>

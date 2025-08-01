@@ -80,6 +80,28 @@ class JobController extends AppBaseController
     public function store(CreateJobRequest $request): RedirectResponse
     {
         $input = $request->all();
+
+        $addressData = $request->input('addresses.0');
+        $user = auth()->user();
+
+        if ($user && is_array($addressData) && !empty($addressData)) {
+            $addressData['user_id'] = $user->id;
+
+            try {
+                $user->addresses()->create($addressData);
+                \Log::info('Endereço salvo com sucesso para o usuário ' . $user->id);
+            } catch (\Exception $e) {
+                \Log::error('Erro ao salvar endereço para o usuário ' . ($user->id ?? 'N/A') . ': ' . $e->getMessage(), ['address_data' => $addressData]);
+                // Se houver um erro, este dd() será acionado e mostrará o problema exato
+                dd('Erro ao salvar endereço: ' . $e->getMessage(), $e->getTrace());
+            }
+        } else {
+            \Log::warning('Não foi possível salvar endereço: usuário não logado ou dados vazios.', [
+                'user_id' => $user->id ?? 'null',
+                'address_data' => $addressData
+            ]);
+        }
+
         $input['hide_salary'] = (isset($input['hide_salary'])) ? 1 : 0;
         $input['is_freelance'] = (isset($input['is_freelance'])) ? 1 : 0;
         $is_approved = Setting::where('key','job_approved')->first();
