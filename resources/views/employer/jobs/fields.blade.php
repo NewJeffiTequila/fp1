@@ -1,4 +1,5 @@
 <div class="row">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.16/jquery.mask.min.js"></script>
 
     <div class="col-xl-6 col-md-6 col-sm-12 mb-5">
     {{ Form::label('reason_for_request', __('messages.job.reason_for_request') . ':', ['class' => 'form-label']) }}
@@ -197,17 +198,25 @@
 
 <div id="address-section" style="display: none;">
     <div class="row mt-5">
+
         <div class="col-xl-6 col-md-6 col-sm-12 mb-5">
-            {{ Form::label('zip_code', __('messages.address.zip_code') . ':', ['class' => 'form-label']) }}
-            <span class="required"></span>
-            {{ Form::text('addresses[0][zip_code]', null, [
-                'id'=>'cepInputId',
-                'class' => 'form-control',
-                'placeholder' => __('messages.address.zip_code'),
-                'required',
-                'maxlength' => 9
-            ]) }}
-        </div>
+    {{ Form::label('zip_code', __('messages.address.zip_code') . ':', ['class' => 'form-label']) }}
+    <span class="required"></span>
+
+    <div class="input-group">
+        {{ Form::text('addresses[0][zip_code]', null, [
+            'id' => 'cepInputId',
+            'class' => 'form-control',
+            'placeholder' => __('messages.address.zip_code'),
+            'required',
+            'maxlength' => 9
+        ]) }}
+
+        <button type="button" class="btn btn-outline-secondary" id="manualCepBtn" title="Editar manualmente">
+            <i class="fas fa-search"></i>
+        </button>
+    </div>
+</div>
     
         <div class="col-xl-6 col-md-6 col-sm-12 mb-5">
             {{ Form::label('street', __('messages.address.street') . ':', ['class' => 'form-label']) }}
@@ -216,7 +225,7 @@
                 'id'=>'addressStreetId',
                 'class' => 'form-control',
                 'placeholder' => __('messages.address.street') . ' (Rua, Avenida, etc.)',
-                'readonly' => 'readonly',
+                'readonly' => 'true',
                 'required'
             ]) }}
         </div>
@@ -248,7 +257,7 @@
                 'id'=>'addressNeighborhoodId',
                 'class' => 'form-control',
                 'placeholder' => __('messages.address.neighborhood'),
-                'readonly' => 'readonly',
+                'readonly' => 'true',
                 'required'
             ]) }}
         </div>

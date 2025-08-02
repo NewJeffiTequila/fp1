@@ -6738,7 +6738,6 @@ listenChange('#countryId', function () {
     data: {
       postal: $(this).val()
     },
-    // Provavelmente deveria ser 'country_id' e não 'postal' aqui, mas mantendo o que você passou
     success: function success(data) {
       $('#stateId').empty();
 
@@ -6775,8 +6774,7 @@ listenChange('#stateId', function () {
       }
     }
   });
-}); // *** ESTE É O BLOCO MAIS IMPORTANTE PARA AJUSTAR AGORA ***
-
+});
 listenChange('#countryId', function () {
   $.ajax({
     url: route('states-list'),
@@ -6824,6 +6822,7 @@ listenChange('#stateId', function () {
 }); // *** SCRIPT DE ACESSO PARA O PREENCHIMENTO DO CEP (AGORA SEM O CAMPO PAÍS) ***
 
 listenChange('#cepInputId', function () {
+  $('#cepInputId').mask('00000-000');
   var cep = $(this).val().replace(/\D/g, ''); // Limpa todos os campos de endereço, **REMOVIDO addressCountryId**
 
   $('#addressStreetId').val('');
@@ -6850,6 +6849,14 @@ listenChange('#cepInputId', function () {
           $('#addressCityId').val(data.localidade);
           $('#addressStateId').val(data.uf);
           $('#addressNumberId').focus(); // Coloca o foco no campo número
+
+          if (!data.logradouro || !data.bairro) {
+            $('#addressStreetId').prop('readonly', false);
+            $('#addressNeighborhoodId').prop('readonly', false); // displayErrorMessage('Preencha o endereço manualmente. Parte dos dados não foram encontrados.');
+          } else {
+            $('#addressStreetId').prop('readonly', true);
+            $('#addressNeighborhoodId').prop('readonly', true);
+          }
 
           console.log('Dados recebidos do Proxy e campos preenchidos:', data);
         } else {
@@ -6883,6 +6890,9 @@ listenChange('#cepInputId', function () {
   }
 
   console.log('--- Fim da Busca de CEP ---');
+});
+$('#cepSearchBtn').on('click', function () {
+  $('#cepInputId').trigger('change');
 });
 
 /***/ }),

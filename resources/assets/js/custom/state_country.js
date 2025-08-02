@@ -26,7 +26,7 @@ listenChange('#countryId', function (){
         url: route('states-list'),
         type: 'get',
         dataType: 'json',
-        data: { postal: $(this).val() }, // Provavelmente deveria ser 'country_id' e não 'postal' aqui, mas mantendo o que você passou
+        data: { postal: $(this).val() },
         success: function (data) {
             $('#stateId').empty();
             if (data.data.length != 0) {
@@ -63,7 +63,7 @@ listenChange('#stateId', function (){
     });
 });
 
-// *** ESTE É O BLOCO MAIS IMPORTANTE PARA AJUSTAR AGORA ***
+
 listenChange('#countryId', function (){
     $.ajax({
         url: route('states-list'),
@@ -106,11 +106,10 @@ listenChange('#stateId', function (){
     });
 });
 
-// *** SCRIPT DE ACESSO PARA O PREENCHIMENTO DO CEP (AGORA SEM O CAMPO PAÍS) ***
 listenChange('#cepInputId', function() {
+    $('#cepInputId').mask('00000-000');
     let cep = $(this).val().replace(/\D/g, '');
 
-    // Limpa todos os campos de endereço, **REMOVIDO addressCountryId**
     $('#addressStreetId').val('');
     $('#addressNeighborhoodId').val('');
     $('#addressCityId').val('');
@@ -128,19 +127,28 @@ listenChange('#cepInputId', function() {
             dataType: 'json',
             success: function(data) {
                 if (!data.erro) {
-                    // Preenche os campos com os dados do ViaCEP, **REMOVIDO addressCountryId**
+                
                     $('#addressStreetId').val(data.logradouro);
                     $('#addressNeighborhoodId').val(data.bairro);
                     $('#addressCityId').val(data.localidade);
                     $('#addressStateId').val(data.uf);
-                    $('#addressNumberId').focus(); // Coloca o foco no campo número
+                    $('#addressNumberId').focus();
+
+                    if (!data.logradouro || !data.bairro) {
+                        $('#addressStreetId').prop('readonly', false);
+                        $('#addressNeighborhoodId').prop('readonly', false);
+
+                        // displayErrorMessage('Preencha o endereço manualmente. Parte dos dados não foram encontrados.');
+                    } else {
+                        $('#addressStreetId').prop('readonly', true);
+                        $('#addressNeighborhoodId').prop('readonly', true);
+                    }
 
                     console.log('Dados recebidos do Proxy e campos preenchidos:', data);
 
                 } else {
                     displayErrorMessage('CEP não encontrado ou inválido.');
                     console.warn('Proxy da ViaCEP retornou erro para o CEP:', cep, data);
-                    // Em caso de erro, limpa os campos, **REMOVIDO addressCountryId**
                     $('#addressStreetId').val('');
                     $('#addressNeighborhoodId').val('');
                     $('#addressCityId').val('');
@@ -152,7 +160,6 @@ listenChange('#cepInputId', function() {
             error: function(jqXHR, textStatus, errorThrown) {
                 console.error('Erro na requisição AJAX para o Proxy da ViaCEP:', textStatus, errorThrown, jqXHR);
                 displayErrorMessage('Erro ao buscar CEP (via proxy). Verifique a conexão ou o CEP digitado.');
-                // Em caso de erro na requisição, limpa os campos, **REMOVIDO addressCountryId**
                 $('#addressStreetId').val('');
                 $('#addressNeighborhoodId').val('');
                 $('#addressCityId').val('');
@@ -168,3 +175,8 @@ listenChange('#cepInputId', function() {
     }
     console.log('--- Fim da Busca de CEP ---');
 });
+
+$('#cepSearchBtn').on('click', function () {
+    $('#cepInputId').trigger('change');
+});
+
