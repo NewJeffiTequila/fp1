@@ -470,4 +470,9 @@ class Job extends Model
     {
         return $this->morphOne(FeaturedRecord::class, 'owner')->where('end_time', '>', \Carbon\Carbon::now());
     }
+
+    public function benefits()
+    {
+        return $this->belongsToMany(Benefit::class);
+    }
 }

@@ -835,7 +835,7 @@ return [
         'in_personal' => 'Presencial',
         'remote' => 'Remoto',
         'hybrid' => 'Híbrido',
-        'select_work_format' => 'Selecione o formato de trabalho'
+        'select_work_format' => 'Selecione o formato de trabalho',
  
     ],
     'candidate' => [

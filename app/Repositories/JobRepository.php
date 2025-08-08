@@ -11,6 +11,7 @@ use App\Models\Job;
 use App\Models\Tag;
 use App\Models\Plan;
 use App\Models\User;
+use App\Models\Benefit;
 use App\Models\Skill;
 use App\Models\Company;
 use App\Models\JobType;
@@ -113,6 +114,11 @@ class JobRepository extends BaseRepository
         $data['countries'] = getCountries();
         $data['companies'] = Company::with('user')->get()->where('user.is_active', '=', 1)
             ->pluck('user.full_name', 'id')->sort();
+        $benefits = Benefit::all();
+        $translatedBenefits = $benefits->mapWithKeys(function ($benefit) {
+            return [$benefit->id => __('benefits.'.$benefit->name)];
+        });
+        $data['jobBenefits'] = $translatedBenefits;
 
         return $data;
     }
@@ -162,6 +168,12 @@ class JobRepository extends BaseRepository
             if (isset($input['jobTag']) && ! empty($input['jobTag'])) {
                 $job->jobsTag()->sync($input['jobTag']);
             }
+
+            if (isset($input['jobBenefit']) && ! empty($input['jobBenefit'])) {
+                $job->jobBenefit()->sync($input['jobBenefit']);
+            }
+
+
             /** @var JobType $jobType */
             $jobType = JobType::with('candidateJobAlerts')->whereId($input['job_type_id'])->first();
             $userIds = $jobType->candidateJobAlerts->where('job_alert', '=', 1)->pluck('user_id');
