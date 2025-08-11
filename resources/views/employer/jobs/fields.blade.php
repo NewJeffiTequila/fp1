@@ -179,6 +179,12 @@
     </div>
 
 
+    <div class="col-xl-6 col-md-6 col-sm-12 mb-5">
+    {{ Form::label('job_benefit', __('messages.job.job_benefit').':', ['class' => 'form-label']) }}
+    {{Form::select('jobBenefit[]', $data['jobBenefits'], null, ['class' => 'form-select', 'id' => 'BenefitId', 'multiple' => true, 'data-control' => 'select2', 'data-placeholder' => 'Selecione os benefícios'])}}
+    </div>
+
+
 
     <div class="col-xl-6 col-md-6 col-sm-12 mb-5">
     {{ Form::label('work_format', __('messages.job.work_format') . ':', ['class' => 'form-label']) }}
@@ -422,10 +428,7 @@
            class="btn btn-secondary me-2">{{__('messages.common.cancel')}}</a>
     </div>
 
-    <div class="col-xl-6 col-md-6 col-sm-12 mb-5">
-    {{ Form::label('job_benefit', __('messages.job.job_benefit').':', ['class' => 'form-label']) }}
-    {{Form::select('jobBenefit[]', $data['jobBenefits'], null, ['class' => 'form-select', 'id' => 'BenefitId', 'multiple' => true, 'data-control' => 'select2'])}}
-    </div>
+    
 
     
 

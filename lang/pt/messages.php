@@ -836,6 +836,7 @@ return [
         'remote' => 'Remoto',
         'hybrid' => 'Híbrido',
         'select_work_format' => 'Selecione o formato de trabalho',
+        'job_benefit' => 'Benefícios'
  
     ],
     'candidate' => [
