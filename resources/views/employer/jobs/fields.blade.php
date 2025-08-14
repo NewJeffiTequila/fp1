@@ -95,10 +95,10 @@
         {{ Form::hidden('key_responsibilities', null, ['id' => 'key_responsibilities']) }}
     </div>
 
-    <div class="col-xl-6 col-md-6 col-sm-12 mb-5">
+    <!-- <div class="col-xl-6 col-md-6 col-sm-12 mb-5">
         {{ Form::label('no_preference', __('messages.candidate.gender').':', ['class' => 'form-label']) }}
         {{ Form::select('no_preference', $data['preference'], null, ['id'=>'preferenceId','class' => 'form-select','data-control'=>'select2','placeholder' => __('messages.company.select_gender')]) }}
-    </div>
+    </div> -->
 
     <div class="col-xl-6 col-md-6 col-sm-12 mb-5">
         {{ Form::label('job_expiry_date', __('messages.job.job_expiry_date').':', ['class' => 'form-label']) }}
@@ -179,10 +179,10 @@
     </div>
 
 
-    <div class="col-xl-6 col-md-6 col-sm-12 mb-5">
+    <!-- <div class="col-xl-6 col-md-6 col-sm-12 mb-5">
     {{ Form::label('job_benefit', __('messages.job.job_benefit').':', ['class' => 'form-label']) }}
     {{Form::select('jobBenefit[]', $data['jobBenefits'], null, ['class' => 'form-select', 'id' => 'BenefitId', 'multiple' => true, 'data-control' => 'select2', 'data-placeholder' => 'Selecione os benefícios'])}}
-    </div>
+    </div> -->
 
 
 
