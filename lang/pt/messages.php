@@ -772,7 +772,7 @@ return [
         // 'career_level' => 'Carreira Nível',
         'career_level' => 'Nível hierárquico e senioridade',
         // 'functional_area' => 'Funcional Área',
-        'functional_area' => 'Setor da Empresa',
+        'functional_area' => 'Departamento',
         'job_shift' => 'Turno',
         'degree_level' => 'Grau Nível',
         // 'position' => 'Posição',
