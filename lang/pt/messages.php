@@ -559,7 +559,7 @@ return [
         'select_marital_status' => 'Selecione o estado civil',
         'select_career_level' => 'Selecione o nível de carreira',
         // 'select_functional_area' => 'Selecione a área funcional',
-        'select_functional_area' => 'Selecione o setor da empresa',
+        'select_functional_area' => 'Selecione o departamento',
         'select_industry' => 'Selecionar setor',
         'select_ownership_type' => 'Selecione o tipo de propriedade',
         'select_country' => 'Selecione o pais',
