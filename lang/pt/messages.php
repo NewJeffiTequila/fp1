@@ -380,6 +380,7 @@ return [
         'subscription_incomes' => 'Receitas de assinatura',
         'weekly_users' => 'Usuários semanais',
         'post_statistics' => 'Estatísticas de postagens',
+        'featured_employers_incomes' => 'em destaque / destacados(as)'
     ],
     'job_category' => [
         'new_job_category' => 'Nova Emprego Categoria',
