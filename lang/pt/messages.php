@@ -830,7 +830,7 @@ return [
         'noturno' => 'Noturno',
         'madrugada' => 'Madrugada', 
         'area_of_activity' => 'Cargo',
-        'select_area_of_activity' => 'Selecione a área de atuação',
+        'select_area_of_activity' => 'Selecione o cargo',
         'administration' => 'Administração',
         'legal' => 'Jurídico',
         'health' => 'Saúde',
