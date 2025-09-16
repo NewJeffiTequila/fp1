@@ -829,7 +829,7 @@ return [
         'diurno' => 'Diurno',
         'noturno' => 'Noturno',
         'madrugada' => 'Madrugada', 
-        'area_of_activity' => 'Área de Atuação',
+        'area_of_activity' => 'Cargo',
         'select_area_of_activity' => 'Selecione a área de atuação',
         'administration' => 'Administração',
         'legal' => 'Jurídico',
