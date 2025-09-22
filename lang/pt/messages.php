@@ -769,7 +769,7 @@ return [
         'currency' => 'Moeda',
         'salary_period' => 'Salário Período',
         // 'job_type' => 'Emprego Tipo',
-        'job_type' => 'Setor de atuação',
+        'job_type' => 'Tipo de Contrato',
         // 'career_level' => 'Carreira Nível',
         'career_level' => 'Nível hierárquico e senioridade',
         // 'functional_area' => 'Funcional Área',
