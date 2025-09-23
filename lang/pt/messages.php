@@ -781,7 +781,7 @@ return [
         'position_subtitle' => 'Posição',
         'job_expiry_date' => 'Emprego Termo Encontro',
         'salary_from' => 'Salário De',
-        'salary_to' => 'Salário Para',
+        'salary_to' => 'Salário Até',
         'no_preference' => 'Não Preferência',
         'add_note' => 'Adicionar Observação',
         'e-mail_to_friend' => 'O e-mail para Amiga',
