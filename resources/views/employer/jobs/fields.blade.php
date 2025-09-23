@@ -124,7 +124,7 @@
         <span id="salaryToErrorMsg" class="text-danger"></span>
     </div>
 
-    <div class="col-xl-6 col-md-6 col-sm-12 mb-5">
+    <!-- <div class="col-xl-6 col-md-6 col-sm-12 mb-5">
     {{ Form::label('contract_type', __('messages.job.contract_type') . ':', ['class' => 'form-label']) }}
     <span class="required"></span>
     {{ Form::select('contract_type', [
@@ -141,9 +141,9 @@
         'data-control' => 'select2',
         'required'
     ]) }}
-    </div>
+    </div> -->
 
-    <div class="col-xl-6 col-md-6 col-sm-12 mb-5">
+    <!-- <div class="col-xl-6 col-md-6 col-sm-12 mb-5">
     {{ Form::label('shift', __('messages.job.shift') . ':', ['class' => 'form-label']) }}
     <span class="nullable"></span>
     {{ Form::select('shift', [
@@ -157,7 +157,7 @@
         'data-control' => 'select2',
         'required'
     ]) }}
-    </div>
+    </div> -->
 
     <div class="col-xl-6 col-md-6 col-sm-12 mb-5">
     {{ Form::label('area_of_activity', __('messages.job.area_of_activity') . ':', ['class' => 'form-label']) }}

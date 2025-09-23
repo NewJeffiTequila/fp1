@@ -239,8 +239,8 @@ class Job extends Model
         'job_expiry_date' => 'required',
         'reason_for_request' => 'required|string|in:Novo Projeto,Manutenção,Suporte,Outros',
         'pcd_status' => 'nullable|in:nao_elegivel,apta,exclusiva',
-        'contract_type' => 'required|string|in:clt,pj,estagio,temporario,freelancer,aprendiz',
-        'shift' => 'nullable|string|in:diurno,noturno,madrugada',
+        // 'contract_type' => 'required|string|in:clt,pj,estagio,temporario,freelancer,aprendiz',
+        // 'shift' => 'nullable|string|in:diurno,noturno,madrugada',
         'area_of_activit' => 'nullable|string|in:diurno,noturno,madrugada',
         'work_format' => 'nullable|string|in:in_personal,remote,hybrid',
 
@@ -287,8 +287,8 @@ class Job extends Model
         'reject_reason',
         'reason_for_request',
         'pcd_status',
-        'contract_type',
-        'shift',
+        // 'contract_type',
+        // 'shift',
         'area_of_activit',
         'work_format'
     ];
@@ -327,8 +327,8 @@ class Job extends Model
         'last_change' => 'integer',
         'reason_for_request' => 'string',
         'pcd_status' => 'string',
-        'contract_type' => 'string',
-        'shift' => 'string',
+        // 'contract_type' => 'string',
+        // 'shift' => 'string',
         'area_of_activit' => 'string',
         'work_format'=> 'string'
     ];
