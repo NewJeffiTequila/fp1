@@ -26,15 +26,15 @@
         {{ Form::label('password', __('messages.company.password').':', ['class' => 'form-label']) }}
         <span class="required"></span>
         <input name="password" type="password" id="password"
-               class="form-control"
-               {{ (isset($company)) ? '' : 'required' }} placeholder="{{__('messages.company.password')}}">
+            class="form-control"
+            {{ (isset($company)) ? '' : 'required' }} placeholder="{{__('messages.company.password')}}">
     </div>
     <div class="col-xl-6 col-md-6 col-sm-12 mb-5">
         {{ Form::label('password_confirmation', __('messages.company.confirm_password').':', ['class' => 'form-label']) }}
         <span class="required"></span>
         <input name="password_confirmation" type="password" id="confirmPassword"
-               class="form-control"
-               {{ (isset($company)) ? '' : 'required' }} placeholder="{{__('messages.company.confirm_password')}}">
+            class="form-control"
+            {{ (isset($company)) ? '' : 'required' }} placeholder="{{__('messages.company.confirm_password')}}">
     </div>
     <div class="col-xl-6 col-md-6 col-sm-12 mb-5">
         {{ Form::label('industry_id', __('messages.company.industry').':', ['class' => 'form-label']) }}
@@ -43,7 +43,7 @@
             {{ Form::select('industry_id', $data['industries'], null, ['id'=>'addEmployerIndustryId','class' => 'form-select','placeholder' => __('messages.company.select_industry'),'required']) }}
             <div class="input-group-text border-0">
                 <a href="javascript:void(0)" class="text-gray-500 createEmployerIndustryModal"><i
-                            class="fa fa-plus"></i></a>
+                        class="fa fa-plus"></i></a>
             </div>
         </div>
     </div>
@@ -54,7 +54,7 @@
             {{ Form::select('ownership_type_id', $data['ownerShipTypes'], null, ['id'=>'ownershipTypeId','class' => 'form-select','placeholder' => __('messages.company.select_ownership_type'),'required']) }}
             <div class="input-group-text border-0">
                 <a href="javascript:void(0)" class="text-gray-500 createEmployerOwnerShipTypeModal"><i
-                            class="fa fa-plus"></i></a>
+                        class="fa fa-plus"></i></a>
             </div>
         </div>
     </div>
@@ -65,7 +65,7 @@
             {{ Form::select('country_id', $data['countries'], null, ['id'=>'countryId','class' => 'form-select','placeholder' => __('messages.company.select_country'),'required']) }}
             <div class="input-group-text border-0">
                 <a href="javascript:void(0)" class="text-gray-500 createEmployerCountryModal"><i
-                            class="fa fa-plus"></i></a>
+                        class="fa fa-plus"></i></a>
             </div>
         </div>
     </div>
@@ -76,7 +76,7 @@
             {{ Form::select('state_id', [], null, ['id'=>'stateId','class' => 'form-select','placeholder' => __('messages.company.select_state'),'required']) }}
             <div class="input-group-text border-0">
                 <a href="javascript:void(0)" class="text-gray-500 createEmployerStateModal"><i
-                            class="fa fa-plus"></i></a>
+                        class="fa fa-plus"></i></a>
             </div>
         </div>
     </div>
@@ -87,7 +87,7 @@
             {{ Form::select('city_id', [], null, ['id'=>'cityId','class' => 'form-select','placeholder' => __('messages.company.select_city'),'required']) }}
             <div class="input-group-text border-0">
                 <a href="javascript:void(0)" class="text-gray-500 createEmployerCityModal"><i
-                            class="fa fa-plus"></i></a>
+                        class="fa fa-plus"></i></a>
             </div>
         </div>
     </div>
@@ -98,7 +98,7 @@
             {{ Form::select('company_size_id', $data['companySize'], null, ['id'=>'companySizeId','class' => 'form-select','placeholder' => __('messages.company.select_employer_size'),'required']) }}
             <div class="input-group-text border-0">
                 <a href="javascript:void(0)" class="text-gray-500 createEmployerCompanySizeModal"><i
-                            class="fa fa-plus"></i></a>
+                        class="fa fa-plus"></i></a>
             </div>
         </div>
     </div>
@@ -185,18 +185,18 @@
             {{__('messages.company.company_logo').':'}}
             <span class="text-danger">*</span>
             <span data-bs-toggle="tooltip"
-                  data-placement="top"
-                  data-bs-original-title="{{  __('messages.setting.image_validation') }}">
-                  <i class="fas fa-question-circle ml-1  general-question-mark"></i>
+                data-placement="top"
+                data-bs-original-title="{{  __('messages.setting.image_validation') }}">
+                <i class="fas fa-question-circle ml-1  general-question-mark"></i>
             </span>
         </label>
         <div class="d-block">
             <div class="image-picker">
                 <div class="image previewImage" id="logoPreview"
-                     style="background-image: url({{ asset('assets/img/infyom-logo.png') }})">
+                    style="background-image: url({{ asset('assets/img/infyom-logo.png') }})">
                 </div>
                 <span class="picker-edit rounded-circle text-gray-500 fs-small" data-bs-toggle="tooltip"
-                      data-placement="top" data-bs-original-title="{{__("messages.tooltip.change_app_logo")}}">
+                    data-placement="top" data-bs-original-title="{{__("messages.tooltip.change_app_logo")}}">
                     <label>
                         <i class="fa-solid fa-pen" id="profileImageIcon"></i>
                         {{ Form::file('image',['class' => 'image-upload d-none', 'accept' => '.png, .jpg, .jpeg']) }}
@@ -209,8 +209,8 @@
         <label class='form-label '>{{ __('messages.common.status').':' }}</label><br>
         <div class="form-check form-switch mb-3">
             <input class="form-check-input isCreateActive {{ checkLanguageSession() == 'ar' ? 'float-end' : 'float-start' }}" name="is_active" type="checkbox"
-                   role="switch" id="active" value="1"
-                    {{  isset($company)?($company->is_active == 1 ?'checked':''):'checked' }}>
+                role="switch" id="active" value="1"
+                {{  isset($company)?($company->is_active == 1 ?'checked':''):'checked' }}>
         </div>
     </div>
 
@@ -218,6 +218,6 @@
     <div class="d-flex justify-content-end">
         {{ Form::submit(__('messages.common.save'),['class' => 'btn btn-primary me-3', 'id' => 'btnSave']) }}
         <a href="{{ route('company.index') }}"
-           class="btn btn-secondary me-2">{{__('messages.common.cancel')}}</a>
+            class="btn btn-secondary me-2">{{__('messages.common.cancel')}}</a>
     </div>
 </div>

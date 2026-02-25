@@ -14,6 +14,7 @@ class CustomMedia extends Media
 
     public function getFullUrl(string $conversionName = ''): string
     {
+
         $url = parent::getFullUrl($conversionName);
         // Corrige todas as barras invertidas reais e codificadas
         $url = str_replace(['\\', '%5C'], '/', $url);

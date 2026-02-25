@@ -6819,12 +6819,10 @@ listenChange('#stateId', function () {
       }
     }
   });
-}); // *** SCRIPT DE ACESSO PARA O PREENCHIMENTO DO CEP (AGORA SEM O CAMPO PAÍS) ***
-
+});
 listenChange('#cepInputId', function () {
   $('#cepInputId').mask('00000-000');
-  var cep = $(this).val().replace(/\D/g, ''); // Limpa todos os campos de endereço, **REMOVIDO addressCountryId**
-
+  var cep = $(this).val().replace(/\D/g, '');
   $('#addressStreetId').val('');
   $('#addressNeighborhoodId').val('');
   $('#addressCityId').val('');
@@ -6843,12 +6841,11 @@ listenChange('#cepInputId', function () {
       dataType: 'json',
       success: function success(data) {
         if (!data.erro) {
-          // Preenche os campos com os dados do ViaCEP, **REMOVIDO addressCountryId**
           $('#addressStreetId').val(data.logradouro);
           $('#addressNeighborhoodId').val(data.bairro);
           $('#addressCityId').val(data.localidade);
           $('#addressStateId').val(data.uf);
-          $('#addressNumberId').focus(); // Coloca o foco no campo número
+          $('#addressNumberId').focus();
 
           if (!data.logradouro || !data.bairro) {
             $('#addressStreetId').prop('readonly', false);
@@ -6861,8 +6858,7 @@ listenChange('#cepInputId', function () {
           console.log('Dados recebidos do Proxy e campos preenchidos:', data);
         } else {
           displayErrorMessage('CEP não encontrado ou inválido.');
-          console.warn('Proxy da ViaCEP retornou erro para o CEP:', cep, data); // Em caso de erro, limpa os campos, **REMOVIDO addressCountryId**
-
+          console.warn('Proxy da ViaCEP retornou erro para o CEP:', cep, data);
           $('#addressStreetId').val('');
           $('#addressNeighborhoodId').val('');
           $('#addressCityId').val('');
@@ -6873,8 +6869,7 @@ listenChange('#cepInputId', function () {
       },
       error: function error(jqXHR, textStatus, errorThrown) {
         console.error('Erro na requisição AJAX para o Proxy da ViaCEP:', textStatus, errorThrown, jqXHR);
-        displayErrorMessage('Erro ao buscar CEP (via proxy). Verifique a conexão ou o CEP digitado.'); // Em caso de erro na requisição, limpa os campos, **REMOVIDO addressCountryId**
-
+        displayErrorMessage('Erro ao buscar CEP (via proxy). Verifique a conexão ou o CEP digitado.');
         $('#addressStreetId').val('');
         $('#addressNeighborhoodId').val('');
         $('#addressCityId').val('');

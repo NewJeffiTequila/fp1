@@ -487,7 +487,7 @@ return [
     'job_skill' => [
         'new_job_skill' => 'Nova Emprego Habilidade',
         'edit_job_skill' => 'Editar Emprego Habilidade',
-        'show_job_skill' => 'Emprego Habilidade',
+        'show_job_skill' => 'Habilidade',
         'name' => 'Nome',
         'description' => 'Descrição',
         'add' => 'Adicionar',
@@ -579,9 +579,10 @@ return [
         'name' => 'Nome',
         'company_name' => 'Empresa Nome',
         'e-mail' => 'O e-mail',
+        'email' => 'Email',
         'ceo' => 'Nome do CEO',
-        'ceo_name' => 'nome do ceo',
-        'industry' => 'Indústria',
+        'ceo_name' => 'Responsável',
+        'industry' => 'Setor',
         'ownership_type' => 'Propriedade Tipo',
         'company_size' => 'Tamanho',
         'established_in' => 'Estabelecida No',
@@ -614,7 +615,7 @@ return [
         'candidate_e-mail' => 'Candidato O e-mail',
         'followers' => 'Seguidoras',
         'select_established_year' => 'Selecione o ano de fundação',
-        'established_year' => 'o ano de fundação',
+        'established_year' => 'Ano de fundação',
         'reported_employers' => 'Empresas denunciadas',
         'employer_name' => 'Nome da Empresa',
         'employer' => 'Empresa',
@@ -684,7 +685,7 @@ return [
     'job_experience' => [
         'new_job_experience' => 'Nova Emprego Experiência',
         'edit_job_experience' => 'Editar Emprego Experiência',
-        'job_experience' => 'Emprego Experiência',
+        'job_experience' => 'Exige de Experiência',
         'language' => 'Língua',
         'is_active' => 'É Ativa',
         'is_default' => 'É Padrão',
@@ -756,7 +757,9 @@ return [
         'job_title' => 'Dê um título  a sua vaga',
         'job_subtitle' => 'Ex: Analista administrativo, Gerente comercial, Assistente de TI',
         'is_freelance' => 'É Freelance',
-        'hide_salary' => 'ocultar Salário',
+        'is_affirmative' => 'Vaga Afirmativa',
+
+        'hide_salary' => 'Ocultar Salário',
         'is_featured' => 'É Destaque',
         'is_suspended' => 'É Suspensa',
         'job_skill' => 'Emprego Habilidade',
@@ -767,7 +770,7 @@ return [
         'description' => 'Dê uma descrição para a sua vaga',
         'key_responsibilities' => 'responsabilidades chave',
         'currency' => 'Moeda',
-        'salary_period' => 'Salário Período',
+        'salary_period' => 'Formato de trabalho',
         // 'job_type' => 'Emprego Tipo',
         'job_type' => 'Tipo de Contrato',
         // 'career_level' => 'Carreira Nível',
@@ -775,11 +778,11 @@ return [
         // 'functional_area' => 'Funcional Área',
         'functional_area' => 'Departamento',
         'job_shift' => 'Turno',
-        'degree_level' => 'Grau Nível',
+        'degree_level' => 'Formação Acadêmica Exigida',
         // 'position' => 'Posição',
         'position' => 'Nº de posições',
         'position_subtitle' => 'Posição',
-        'job_expiry_date' => 'Emprego Termo Encontro',
+        'job_expiry_date' => 'Inscrições abertas até',
         'salary_from' => 'Salário De',
         'salary_to' => 'Salário Até',
         'no_preference' => 'Não Preferência',
@@ -828,7 +831,7 @@ return [
         'select_shift' => 'Selecione o turno',
         'diurno' => 'Diurno',
         'noturno' => 'Noturno',
-        'madrugada' => 'Madrugada', 
+        'madrugada' => 'Madrugada',
         'area_of_activity' => 'Cargo',
         'select_area_of_activity' => 'Selecione o cargo',
         'administration' => 'Administração',
@@ -843,7 +846,7 @@ return [
         'hybrid' => 'Híbrido',
         'select_work_format' => 'Selecione o formato de trabalho',
         'job_benefit' => 'Benefícios'
- 
+
     ],
     'candidate' => [
         'new_admin' => 'Novo administrador',
@@ -1420,7 +1423,7 @@ return [
         'job_stage_change' => 'Fase de emprego alterada com sucesso.',
         'job_stage_update' => 'Fase de emprego atualizada com sucesso.',
         'job_stage_retrieve' => 'Fase de emprego recuperada com sucesso.',
-        'job_stage_cant_delete' => 'A etapa do processo não pode ser excluída. ',  
+        'job_stage_cant_delete' => 'A etapa do processo não pode ser excluída. ',
         'job_stage_delete' => 'Fase de emprego excluída com sucesso.',
         'job_stage_save' => 'Fase de emprego salva com sucesso.',
         'slot_already_taken' => 'Slot já foi ocupado',
@@ -1626,5 +1629,5 @@ return [
         'country' => 'País',
     ],
 
-    
+
 ];

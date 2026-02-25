@@ -132,7 +132,7 @@
     <div class="d-flex justify-content-end">
         {{ Form::submit(__('messages.common.save'), ['class' => 'btn btn-primary me-3']) }}
         <a href="{{ route('company.edit.form', \Illuminate\Support\Facades\Auth::user()->owner_id) }}"
-           class="btn btn-secondary me-2">{{__('messages.common.cancel')}}</a>
+            class="btn btn-secondary me-2">{{__('messages.common.cancel')}}</a>
     </div>
 
 </div>
